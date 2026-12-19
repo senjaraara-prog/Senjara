@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SENJARA MAKEUP — @BYARAMAKEUP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF6F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F3ECE5;
+      --rose: #9E6B6B;
+      --rose-dark: #7F5050;
+      --gold: #C29A63;
+      --text: #2C2523;
+      --muted: #6E625E;
+      --border: #E6DDD4;
+      --success: #2E7D5B;
+      --danger: #B44343;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(44, 37, 35, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 0.02em;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250, 246, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px; margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .brand-title { font-size: 1.5rem; font-weight: 700; color: var(--rose-dark); line-height: 1; }
+    .brand-sub { font-size: 0.72rem; letter-spacing: 0.14em; color: var(--muted); }
+    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); padding: 8px 16px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--rose); border-color: var(--rose); color: #fff;
+    }
+    .tab-btn:hover:not(.active) { border-color: var(--rose); color: var(--rose-dark); }
+
+    /* Layout */
+    .container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+    .view { display: none; animation: fadeIn 0.25s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Status Banner */
+    .status-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 10px 16px; border-radius: 12px; margin-bottom: 24px; font-size: 0.85rem;
+    }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 8px; background: var(--gold); }
+    .status-dot.online { background: var(--success); }
+    .status-dot.error { background: var(--danger); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #F5ECE4 0%, #EFE1D8 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px; padding: 48px 32px; text-align: center;
+      margin-bottom: 36px; box-shadow: var(--shadow);
+    }
+    .hero-eyebrow {
+      font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--rose-dark); font-weight: 600; margin-bottom: 10px;
+    }
+    .hero h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.05; margin-bottom: 12px; color: var(--text); }
+    .hero p { max-width: 620px; margin: 0 auto 24px; color: var(--muted); }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: none; border-radius: 999px; padding: 11px 22px;
+      font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: 0.2s;
+    }
+    .btn-primary { background: var(--rose); color: #fff; }
+    .btn-primary:hover { background: var(--rose-dark); }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--rose); color: var(--rose-dark); }
+    .btn-sm { padding: 7px 14px; font-size: 0.8rem; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Section Headers */
+    .section { margin-bottom: 42px; }
+    .section-head { margin-bottom: 18px; display: flex; align-items: end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .section-head h2 { font-size: 2rem; color: var(--rose-dark); }
+    .section-head p { color: var(--muted); font-size: 0.92rem; }
+
+    /* Cards & Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+    }
+    .badge {
+      display: inline-block; font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--surface-soft); color: var(--rose-dark); margin-bottom: 10px;
+    }
+    .price-tag { font-size: 1.35rem; font-weight: 700; color: var(--rose-dark); margin: 8px 0; }
+    .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; }
+
+    /* Brand chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 500;
+    }
+
+    /* Rating Summary */
+    .rating-overview {
+      display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center;
+    }
+    @media (max-width: 680px) { .rating-overview { grid-template-columns: 1fr; } }
+    .avg-box {
+      text-align: center; padding: 20px; border-radius: 14px;
+      background: var(--surface-soft);
+    }
+    .avg-score { font-size: 3.2rem; font-weight: 700; line-height: 1; color: var(--rose-dark); }
+    .stars { color: var(--gold); font-size: 1.2rem; letter-spacing: 2px; margin: 6px 0; }
+    .bar-row { display: grid; grid-template-columns: 58px 1fr 56px; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.85rem; }
+    .bar-track { height: 10px; background: var(--surface-soft); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--rose)); border-radius: 999px; width: 0%; transition: width 0.4s ease; }
+
+    /* Star Picker */
+    .star-picker { display: flex; gap: 6px; margin: 6px 0 12px; }
+    .star-picker button {
+      background: none; border: none; font-size: 1.9rem; cursor: pointer;
+      color: #DDD4CC; transition: transform 0.15s, color 0.15s;
+    }
+    .star-picker button.active { color: var(--gold); }
+    .star-picker button:hover { transform: scale(1.12); }
+
+    /* Forms */
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; }
+    input, textarea, select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 10px; font-family: inherit; font-size: 0.92rem; background: #fff;
+    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--rose); }
+    textarea { resize: vertical; min-height: 90px; }
+
+    /* Review items */
+    .review-list { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }
+    .review-item {
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; background: var(--surface);
+    }
+    .review-top { display: flex; justify-content: space-between; align-items: start; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+    .review-name { font-weight: 700; }
+    .review-date { font-size: 0.78rem; color: var(--muted); }
+    .owner-reply {
+      margin-top: 10px; padding: 10px 12px; border-left: 3px solid var(--rose);
+      background: var(--surface-soft); border-radius: 0 10px 10px 0; font-size: 0.88rem;
+    }
+
+    /* Owner KPI */
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .kpi-label { font-size: 0.8rem; color: var(--muted); }
+    .kpi-val { font-size: 1.9rem; font-weight: 700; color: var(--rose-dark); }
+
+    /* T&C List */
+    .tc-list { padding-left: 18px; color: var(--muted); }
+    .tc-list li { margin-bottom: 8px; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 100;
+      background: var(--text); color: #fff; padding: 12px 18px;
+      border-radius: 12px; font-size: 0.88rem; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      display: none;
+    }
+    .toast.show { display: block; animation: fadeIn 0.2s ease; }
+
+    footer {
+      text-align: center; padding: 24px 20px; border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <div>
+          <div class="brand-title serif">SENJARA MAKEUP</div>
+          <div class="brand-sub" id="navIg">@BYARAMAKEUP</div>
+        </div>
+      </div>
+      <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="switchView('viewer')">1. Viewer & Ulasan</button>
+        <button class="tab-btn" onclick="switchView('owner')">2. Owner Panel</button>
+        <button class="tab-btn" onclick="switchView('database')">3. Google Sheets DB</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- STATUS KONEKSI -->
+    <div class="status-bar">
+      <div>
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Memuat data...</span>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="fetchFromSheets()">↻ Sinkronkan Data</button>
+    </div>
+
+    <!-- ======================== 1. VIEWER ======================== -->
+    <section id="view-viewer" class="view active">
+      <div class="hero">
+        <div class="hero-eyebrow">Professional Makeup Artist</div>
+        <h1 class="serif">SENJARA MAKEUP</h1>
+        <p>Tampil anggun, flawless, dan tahan lama untuk momen spesial Anda. Tersedia layanan Reguler Makeup, Wisuda, hingga Engagement dengan produk pilihan berkualitas.</p>
+        <div class="hero-actions">
+          <a id="waBookingBtn" href="https://wa.me/6285702164703" target="_blank" class="btn btn-primary">Booking via WhatsApp</a>
+          <a href="#ulasan-section" class="btn btn-outline">Beri Rating & Ulasan</a>
+        </div>
+      </div>
+
+      <!-- PRICELIST -->
+      <div class="section">
+        <div class="section-head">
+          <div>
+            <h2>Price List & Paket</h2>
+            <p>Daftar layanan dan tambahan (Add-On) yang diambil langsung dari Google Sheets.</p>
+          </div>
+        </div>
+        <h3 class="serif" style="font-size:1.4rem; margin-bottom:12px;">Paket Makeup</h3>
+        <div class="grid-3" id="paketGrid"></div>
+
+        <h3 class="serif" style="font-size:1.4rem; margin:24px 0 12px;">Add-On (Tambahan)</h3>
+        <div class="grid-3" id="addonGrid"></div>
+      </div>
+
+      <!-- PRODUK -->
+      <div class="section">
+        <div class="section-head">
+          <div>
+            <h2>Produk yang Digunakan</h2>
+            <p>Rangkaian brand terpercaya yang kami aplikasikan untuk kenyamanan dan ketahanan makeup klien.</p>
+          </div>
+        </div>
+        <div class="chips" id="productChips"></div>
+      </div>
+
+      <!-- T&C + KONTAK -->
+      <div class="section grid-2">
+        <div class="card">
+          <h2 class="serif" style="font-size:1.8rem; color:var(--rose-dark); margin-bottom:12px;">Term & Condition</h2>
+          <ul class="tc-list" id="tcList"></ul>
+        </div>
+        <div class="card">
+          <h2 class="serif" style="font-size:1.8rem; color:var(--rose-dark); margin-bottom:12px;">Info Pembayaran & Kontak</h2>
+          <p style="margin-bottom:10px;"><strong>Rekening Pembayaran:</strong><br><span id="bankInfo">SEABANK a/n Nasibah Azzahra 9010-6409-3969</span></p>
+          <p style="margin-bottom:10px;"><strong>WhatsApp:</strong><br><span id="waText">0857-0216-4703</span></p>
+          <p style="margin-bottom:16px;"><strong>Instagram:</strong><br><span id="igText">@BYARAMAKEUP</span></p>
+          <a id="waContactBtn" href="https://wa.me/6285702164703" target="_blank" class="btn btn-primary btn-sm">Chat Admin Sekarang</a>
+        </div>
+      </div>
+
+      <!-- RATING & FEEDBACK -->
+      <div class="section" id="ulasan-section">
+        <div class="section-head">
+          <div>
+            <h2>Rating & Feedback Klien</h2>
+            <p>Setiap ulasan baru akan langsung memperbarui persentase rating secara real-time di Google Sheets.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;">
+          <div class="rating-overview">
+            <div class="avg-box">
+              <div class="avg-score" id="avgScore">0.0</div>
+              <div class="stars" id="avgStars">☆☆☆☆☆</div>
+              <div class="meta"><span id="totalReviewsText">0</span> ulasan klien</div>
+            </div>
+            <div id="percentageBars"></div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items:start;">
+          <!-- FORM FEEDBACK -->
+          <div class="card">
+            <h3 class="serif" style="font-size:1.6rem; color:var(--rose-dark); margin-bottom:10px;">Tulis Ulasan Anda</h3>
+            <form id="feedbackForm">
+              <div class="form-group">
+                <label for="fbName">Nama Anda</label>
+                <input type="text" id="fbName" placeholder="Contoh: Rina Sari" required />
+              </div>
+              <div class="form-group">
+                <label>Pilih Rating (1 - 5)</label>
+                <div class="star-picker" id="starPicker">
+                  <button type="button" data-val="1" class="active">★</button>
+                  <button type="button" data-val="2" class="active">★</button>
+                  <button type="button" data-val="3" class="active">★</button>
+                  <button type="button" data-val="4" class="active">★</button>
+                  <button type="button" data-val="5" class="active">★</button>
+                </div>
+                <input type="hidden" id="fbRating" value="5" />
+              </div>
+              <div class="form-group">
+                <label for="fbComment">Komentar / Testimoni</label>
+                <textarea id="fbComment" placeholder="Ceritakan pengalaman makeup Anda..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" id="submitFbBtn">Kirim Feedback</button>
+            </form>
+          </div>
+
+          <!-- DAFTAR FEEDBACK -->
+          <div>
+            <h3 class="serif" style="font-size:1.6rem; color:var(--rose-dark); margin-bottom:6px;">Ulasan Terbaru</h3>
+            <div class="review-list" id="reviewList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 2. OWNER ======================== -->
+    <section id="view-owner" class="view">
+      <!-- LOGIN PIN -->
+      <div id="ownerLoginBox" class="card" style="max-width:420px; margin:40px auto; text-align:center;">
+        <h2 class="serif" style="font-size:2rem; color:var(--rose-dark); margin-bottom:6px;">Owner Panel</h2>
+        <p class="meta" style="margin-bottom:18px;">Masukkan PIN Owner untuk mengelola ulasan, layanan, dan pengaturan. (PIN default: <strong>1234</strong>)</p>
+        <div class="form-group">
+          <input type="password" id="ownerPinInput" placeholder="Masukkan PIN" style="text-align:center; letter-spacing:4px;" />
+        </div>
+        <button class="btn btn-primary" style="width:100%;" onclick="loginOwner()">Masuk</button>
+      </div>
+
+      <!-- DASHBOARD OWNER -->
+      <div id="ownerDashboard" style="display:none;">
+        <div class="section-head">
+          <div>
+            <h2>Dashboard Owner</h2>
+            <p>Kelola data yang tersinkronisasi langsung dengan Google Sheets.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="logoutOwner()">Keluar Panel</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Ulasan</div>
+            <div class="kpi-val" id="kpiTotal">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Rata-rata Rating</div>
+            <div class="kpi-val" id="kpiAvg">0.0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Persentase Bintang 5</div>
+            <div class="kpi-val" id="kpiFivePct">0%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Layanan</div>
+            <div class="kpi-val" id="kpiServices">0</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:28px;">
+          <!-- TAMBAH LAYANAN -->
+          <div class="card">
+            <h3 class="serif" style="font-size:1.5rem; margin-bottom:12px;">Tambah Pricelist / Add-On</h3>
+            <form id="addPriceForm">
+              <div class="form-group">
+                <label>Kategori</label>
+                <select id="plKategori">
+                  <option value="Paket">Paket</option>
+                  <option value="Add-On">Add-On</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Nama Layanan</label>
+                <input type="text" id="plNama" placeholder="Contoh: Prewedding" required />
+              </div>
+              <div class="form-group">
+                <label>Harga</label>
+                <input type="text" id="plHarga" placeholder="Contoh: 350k / Hubungi Admin" required />
+              </div>
+              <div class="form-group">
+                <label>Durasi</label>
+                <input type="text" id="plDurasi" placeholder="Contoh: 1 Jam 30 Menit" />
+              </div>
+              <div class="form-group">
+                <label>Detail / Keterangan</label>
+                <textarea id="plDetail" placeholder="Free Hijab Do Simpel..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Simpan ke Google Sheets</button>
+            </form>
+          </div>
+
+          <!-- UPDATE SETTINGS -->
+          <div class="card">
+            <h3 class="serif" style="font-size:1.5rem; margin-bottom:12px;">Update Pengaturan Bisnis</h3>
+            <form id="updateSettingForm">
+              <div class="form-group">
+                <label>Pilih Pengaturan (Key)</label>
+                <select id="setKey">
+                  <option value="WhatsApp">WhatsApp</option>
+                  <option value="Instagram">Instagram</option>
+                  <option value="Bank Account">Bank Account</option>
+                  <option value="Products Used on Client">Products Used on Client</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Nilai Baru (Value)</label>
+                <textarea id="setValue" placeholder="Masukkan teks baru..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Perbarui Pengaturan</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- BALAS ULASAN -->
+        <div class="card">
+          <h3 class="serif" style="font-size:1.5rem; margin-bottom:12px;">Kelola & Balas Ulasan Klien</h3>
+          <div class="review-list" id="ownerReviewList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== 3. DATABASE ======================== -->
+    <section id="view-database" class="view">
+      <div class="section-head">
+        <div>
+          <h2>Koneksi Database Google Sheets</h2>
+          <p>Tempelkan URL Web App dari Google Apps Script Anda (`Code.gs`) yang berakhiran <code>/exec</code>.</p>
+        </div>
+      </div>
+
+      <div class="card" style="max-width:720px;">
+        <div class="form-group">
+          <label for="scriptUrlInput">URL Web App Google Apps Script</label>
+          <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/XXXX/exec" />
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="saveScriptUrl()">Simpan & Hubungkan</button>
+          <button class="btn btn-outline btn-sm" onclick="downloadBackup()">Unduh Backup JSON</button>
+        </div>
+        <p class="meta" style="margin-top:16px;">
+          Jika URL belum diisi, website akan menampilkan data contoh bawaan. Setelah URL disimpan, semua ulasan baru dari Viewer dan perubahan dari Owner otomatis tersimpan langsung di Google Sheets Anda.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 SENJARA MAKEUP (<span id="footerIg">@BYARAMAKEUP</span>) — Database Powered by Google Sheets
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /**
+     * ============================================================
+     * KONFIGURASI UTAMA
+     * Ganti nilai DEFAULT_SCRIPT_URL di bawah dengan URL Web App (/exec)
+     * dari Google Apps Script Anda agar langsung online di GitHub Pages.
+     * ============================================================
+     */
+    const DEFAULT_SCRIPT_URL = ""; // <-- TEMPEL URL WEB APP /exec ANDA DI SINI
+    const OWNER_PIN = "1234";
+
+    let SCRIPT_URL = localStorage.getItem("senjara_script_url") || DEFAULT_SCRIPT_URL;
+
+    // Data cadangan lokal jika SCRIPT_URL belum dipasang
+    const FALLBACK_DATA = {
+      settings: {
+        "Business Name": "SENJARA MAKEUP",
+        "Instagram": "@BYARAMAKEUP",
+        "WhatsApp": "0857-0216-4703",
+        "Bank Account": "SEABANK a/n Nasibah Azzahra 9010-6409-3969",
+        "Products Used on Client": "ESQA, HAQUHARA, GRUPIR, OMG, FOCALLURE, Inez, ULTIMA II, Luxcrime, REVLON, Wardah, SOMETHINC, AZZURA, LT PRO, MERCREDI, PRAMY, MOTHER OF PEARL, MAYBELLINE NEW YORK",
+        "Terms and Conditions": "DP maksimal 50k untuk booking tanggal acara; Jika melakukan pembatalan layanan, uang DP yang sudah masuk tidak dapat dikembalikan (hangus); Pelunasan pembayaran dapat dilakukan pada hari H acara atau H-1 acara; Pembayaran dapat dilakukan melalui transfer ke rekening SEABANK a/n Nasibah Azzahra 9010-6409-3969; Perubahan waktu atau lokasi harus diinformasikan minimal 2 hari sebelumnya dan maksimal 1x reschedule; Klien menyediakan meja kurang lebih setinggi pinggang orang dewasa dan 2 bangku untuk menjaga kenyamanan selama proses makeup"
+      },
+      pricelist: [
+        { kategori: "Paket", nama: "Reguler Makeup", harga: "Hubungi Admin", durasi: "1 Jam - 1 Jam 15 Menit", detail: "Bridesmaid, Pendamping Wisuda, Kondangan, Party, School Event, Sister/Mom of Bride. Free Hijab Do Simpel & Home Service maks 5km." },
+        { kategori: "Paket", nama: "Wisuda", harga: "Hubungi Admin", durasi: "1 Jam 35 Menit", detail: "Free Hijab Do Simpel by MUA & Free Biaya Home Service maksimal 5km dari lokasi MUA." },
+        { kategori: "Paket", nama: "Engagement", harga: "Hubungi Admin", durasi: "1 Jam 30 Menit - 1 Jam 45 Menit", detail: "Free Hijab Do Simpel by MUA & Free Biaya Home Service maksimal 5km dari lokasi MUA." },
+        { kategori: "Add-On", nama: "Hair Do by Hair Stylish", harga: "Start From 200k", durasi: "-", detail: "Tambahan untuk semua paket makeup." },
+        { kategori: "Add-On", nama: "Hijab Stylish", harga: "Start From 180k", durasi: "-", detail: "Tambahan untuk semua paket makeup." },
+        { kategori: "Add-On", nama: "Softlens Normal", harga: "50k", durasi: "-", detail: "Tambahan untuk semua paket makeup." }
+      ],
+      feedback: [
+        { row: 5, tanggal: "2026-12-19 10:00", nama: "Dina", rating: 5, komentar: "Makeup wisudanya flawless banget dan tahan seharian!", balasan: "Terima kasih banyak kak Dina!" },
+        { row: 6, tanggal: "2026-12-18 14:20", nama: "Nadia", rating: 5, komentar: "Tepat waktu dan ramah banget, hasilnya natural elegan.", balasan: "" }
+      ],
+      summary: {
+        totalReviews: 2,
+        averageRating: 5.0,
+        counts: { 5: 2, 4: 0, 3: 0, 2: 0, 1: 0 },
+        percentages: { 5: 100, 4: 0, 3: 0, 2: 0, 1: 0 }
+      }
+    };
+
+    let appData = structuredClone(FALLBACK_DATA);
+
+    // ================= INIT =================
+    document.getElementById("scriptUrlInput").value = SCRIPT_URL;
+    initStarPicker();
+    fetchFromSheets();
+
+    function switchView(name) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("view-" + name).classList.add("active");
+      const idx = name === "viewer" ? 0 : name === "owner" ? 1 : 2;
+      document.querySelectorAll(".tab-btn")[idx].classList.add("active");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function setStatus(state, text) {
+      const dot = document.getElementById("statusDot");
+      dot.className = "status-dot " + (state === "online" ? "online" : state === "error" ? "error" : "");
+      document.getElementById("statusText").textContent = text;
+    }
+
+    // ================= FETCH DATA =================
+    async function fetchFromSheets() {
+      if (!SCRIPT_URL) {
+        setStatus("offline", "Mode Lokal (Tempel URL Web App di tab '3. Google Sheets DB' agar online)");
+        renderAll();
+        return;
+      }
+      setStatus("loading", "Menghubungkan ke Google Sheets...");
+      try {
+        const res = await fetch(SCRIPT_URL);
+        const json = await res.json();
+        if (json.status === "success") {
+          appData = {
+            settings: json.settings || {},
+            pricelist: json.pricelist || [],
+            feedback: json.feedback || [],
+            summary: json.summary || calculateSummary(json.feedback || [])
+          };
+          setStatus("online", "Terhubung ke Google Sheets secara real-time");
+          renderAll();
+        } else {
+          throw new Error(json.message || "Gagal membaca data");
+        }
+      } catch (err) {
+        setStatus("error", "Gagal terhubung ke Sheets — menampilkan data cadangan");
+        console.error(err);
+        renderAll();
+      }
+    }
+
+    function calculateSummary(items) {
+      const counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+      let sum = 0;
+      items.forEach(i => {
+        const r = Math.min(5, Math.max(1, Number(i.rating) || 0));
+        counts[r]++;
+        sum += r;
+      });
+      const total = items.length;
+      const percentages = {};
+      for (let s = 1; s <= 5; s++) {
+        percentages[s] = total > 0 ? Number(((counts[s] / total) * 100).toFixed(1)) : 0;
+      }
+      return {
+        totalReviews: total,
+        averageRating: total > 0 ? Number((sum / total).toFixed(1)) : 0,
+        counts,
+        percentages
+      };
+    }
+
+    // ================= RENDER =================
+    function renderAll() {
+      renderSettings();
+      renderPricelist();
+      renderFeedback();
+      renderOwnerDashboard();
+    }
+
+    function renderSettings() {
+      const s = appData.settings || {};
+      const ig = s["Instagram"] || "@BYARAMAKEUP";
+      const wa = s["WhatsApp"] || "0857-0216-4703";
+      const bank = s["Bank Account"] || "SEABANK a/n Nasibah Azzahra 9010-6409-3969";
+
+      document.getElementById("navIg").textContent = ig;
+      document.getElementById("igText").textContent = ig;
+      document.getElementById("footerIg").textContent = ig;
+      document.getElementById("waText").textContent = wa;
+      document.getElementById("bankInfo").textContent = bank;
+
+      const cleanWa = wa.replace(/\D/g, "").replace(/^0/, "62");
+      const waUrl = `https://wa.me/${cleanWa}?text=${encodeURIComponent("Halo Senjara Makeup, saya ingin booking layanan makeup.")}`;
+      document.getElementById("waBookingBtn").href = waUrl;
+      document.getElementById("waContactBtn").href = waUrl;
+
+      // Products
+      const prodStr = s["Products Used on Client"] || "";
+      const products = prodStr.split(",").map(p => p.trim()).filter(Boolean);
+      document.getElementById("productChips").innerHTML = products.map(p => `<span class="chip">${escapeHtml(p)}</span>`).join("");
+
+      // Terms & Conditions
+      const tcStr = s["Terms and Conditions"] || FALLBACK_DATA.settings["Terms and Conditions"];
+      const tcItems = tcStr.split(/\n|;/).map(t => t.trim()).filter(Boolean);
+      document.getElementById("tcList").innerHTML = tcItems.map(t => `<li>${escapeHtml(t)}</li>`).join("");
+    }
+
+    function renderPricelist() {
+      const paket = appData.pricelist.filter(i => !i.kategori.toLowerCase().includes("add"));
+      const addon = appData.pricelist.filter(i => i.kategori.toLowerCase().includes("add"));
+
+      const cardHtml = (item) => `
+        <div class="card">
+          <span class="badge">${escapeHtml(item.kategori)}</span>
+          <h3 class="serif" style="font-size:1.6rem;">${escapeHtml(item.nama)}</h3>
+          <div class="price-tag">${escapeHtml(item.harga || "Hubungi Admin")}</div>
+          ${item.durasi && item.durasi !== "-" ? `<div class="meta">Durasi: ${escapeHtml(item.durasi)}</div>` : ""}
+          <p class="meta" style="margin-bottom:0;">${escapeHtml(item.detail || "")}</p>
+        </div>
+      `;
+
+      document.getElementById("paketGrid").innerHTML = paket.map(cardHtml).join("") || `<p class="meta">Belum ada data paket.</p>`;
+      document.getElementById("addonGrid").innerHTML = addon.map(cardHtml).join("") || `<p class="meta">Belum ada data add-on.</p>`;
+    }
+
+    function renderFeedback() {
+      const sum = appData.summary || calculateSummary(appData.feedback);
+      document.getElementById("avgScore").textContent = Number(sum.averageRating || 0).toFixed(1);
+      document.getElementById("totalReviewsText").textContent = sum.totalReviews || 0;
+
+      const fullStars = Math.round(sum.averageRating || 0);
+      document.getElementById("avgStars").textContent = "★".repeat(fullStars) + "☆".repeat(5 - fullStars);
+
+      // Percentage Bars
+      let barsHtml = "";
+      for (let s = 5; s >= 1; s--) {
+        const pct = (sum.percentages && sum.percentages[s]) || 0;
+        const cnt = (sum.counts && sum.counts[s]) || 0;
+        barsHtml += `
+          <div class="bar-row">
+            <span>${s} Bintang</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+            <span style="text-align:right; color:var(--muted);">${pct}% (${cnt})</span>
+          </div>
+        `;
+      }
+      document.getElementById("percentageBars").innerHTML = barsHtml;
+
+      // List ulasan di Viewer
+      const listHtml = appData.feedback.map(item => `
+        <div class="review-item">
+          <div class="review-top">
+            <div>
+              <div class="review-name">${escapeHtml(item.nama)}</div>
+              <div class="stars" style="font-size:0.95rem; margin:2px 0;">${"★".repeat(item.rating)}${"☆".repeat(5 - item.rating)}</div>
+            </div>
+            <div class="review-date">${escapeHtml(item.tanggal)}</div>
+          </div>
+          <p>${escapeHtml(item.komentar)}</p>
+          ${item.balasan ? `<div class="owner-reply"><strong>Balasan Owner:</strong> ${escapeHtml(item.balasan)}</div>` : ""}
+        </div>
+      `).join("");
+      document.getElementById("reviewList").innerHTML = listHtml || `<p class="meta">Belum ada ulasan. Jadilah yang pertama!</p>`;
+    }
+
+    function renderOwnerDashboard() {
+      const sum = appData.summary || calculateSummary(appData.feedback);
+      document.getElementById("kpiTotal").textContent = sum.totalReviews || 0;
+      document.getElementById("kpiAvg").textContent = Number(sum.averageRating || 0).toFixed(1);
+      document.getElementById("kpiFivePct").textContent = ((sum.percentages && sum.percentages[5]) || 0) + "%";
+      document.getElementById("kpiServices").textContent = appData.pricelist.length;
+
+      const ownerHtml = appData.feedback.map((item, idx) => `
+        <div class="review-item">
+          <div class="review-top">
+            <div>
+              <div class="review-name">${escapeHtml(item.nama)} (${item.rating}★)</div>
+              <div class="review-date">${escapeHtml(item.tanggal)}</div>
+            </div>
+          </div>
+          <p style="margin-bottom:10px;">${escapeHtml(item.komentar)}</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="reply-${idx}" placeholder="Tulis balasan owner..." value="${escapeAttr(item.balasan || "")}" style="flex:1; min-width:200px;" />
+            <button class="btn btn-primary btn-sm" onclick="sendReply(${item.row}, ${idx})">Simpan Balasan</button>
+          </div>
+        </div>
+      `).join("");
+      document.getElementById("ownerReviewList").innerHTML = ownerHtml || `<p class="meta">Belum ada ulasan.</p>`;
+    }
+
+    // ================= STAR PICKER =================
+    function initStarPicker() {
+      const btns = document.querySelectorAll("#starPicker button");
+      btns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const val = Number(btn.dataset.val);
+          document.getElementById("fbRating").value = val;
+          btns.forEach(b => b.classList.toggle("active", Number(b.dataset.val) <= val));
+        });
+      });
+    }
+
+    // ================= ACTIONS =================
+    document.getElementById("feedbackForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("fbName").value.trim();
+      const rating = Number(document.getElementById("fbRating").value);
+      const comment = document.getElementById("fbComment").value.trim();
+      const btn = document.getElementById("submitFbBtn");
+      btn.disabled = true; btn.textContent = "Mengirim...";
+
+      if (!SCRIPT_URL) {
+        const now = new Date().toISOString().slice(0, 16).replace("T", " ");
+        appData.feedback.unshift({ row: appData.feedback.length + 5, tanggal: now, nama: name, rating, komentar: comment, balasan: "" });
+        appData.summary = calculateSummary(appData.feedback);
+        renderAll();
+        e.target.reset();
+        btn.disabled = false; btn.textContent = "Kirim Feedback";
+        showToast("Ulasan ditambahkan (mode lokal)");
+        return;
+      }
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "addFeedback", name, rating, comment })
+        });
+        const json = await res.json();
+        if (json.status === "success" && json.data) {
+          appData.feedback = json.data.items;
+          appData.summary = json.data.summary;
+          renderAll();
+          e.target.reset();
+          showToast("Terima kasih! Ulasan tersimpan & persentase rating diperbarui.");
+        } else {
+          showToast("Gagal mengirim ulasan: " + (json.message || ""));
+        }
+      } catch (err) {
+        showToast("Terjadi kesalahan koneksi.");
+      } finally {
+        btn.disabled = false; btn.textContent = "Kirim Feedback";
+      }
+    });
+
+    async function sendReply(row, idx) {
+      const reply = document.getElementById("reply-" + idx).value.trim();
+      if (!SCRIPT_URL) {
+        appData.feedback[idx].balasan = reply;
+        renderAll();
+        showToast("Balasan disimpan (mode lokal)");
+        return;
+      }
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "replyFeedback", row, reply })
+        });
+        const json = await res.json();
+        if (json.status === "success" && json.data) {
+          appData.feedback = json.data.items;
+          appData.summary = json.data.summary;
+          renderAll();
+          showToast("Balasan owner tersimpan di Google Sheets.");
+        }
+      } catch (err) {
+        showToast("Gagal menyimpan balasan.");
+      }
+    }
+
+    document.getElementById("addPriceForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        action: "addPricelist",
+        kategori: document.getElementById("plKategori").value,
+        nama: document.getElementById("plNama").value.trim(),
+        harga: document.getElementById("plHarga").value.trim(),
+        durasi: document.getElementById("plDurasi").value.trim(),
+        detail: document.getElementById("plDetail").value.trim()
+      };
+      if (!SCRIPT_URL) {
+        appData.pricelist.push(payload);
+        renderAll();
+        e.target.reset();
+        showToast("Layanan ditambahkan (mode lokal)");
+        return;
+      }
+      try {
+        await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
+        e.target.reset();
+        await fetchFromSheets();
+        showToast("Layanan baru tersimpan ke Google Sheets.");
+      } catch (err) {
+        showToast("Gagal menambahkan layanan.");
+      }
+    });
+
+    document.getElementById("updateSettingForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const key = document.getElementById("setKey").value;
+      const value = document.getElementById("setValue").value.trim();
+      if (!SCRIPT_URL) {
+        appData.settings[key] = value;
+        renderAll();
+        e.target.reset();
+        showToast("Pengaturan diperbarui (mode lokal)");
+        return;
+      }
+      try {
+        await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "updateSetting", key, value }) });
+        e.target.reset();
+        await fetchFromSheets();
+        showToast("Pengaturan tersimpan ke Google Sheets.");
+      } catch (err) {
+        showToast("Gagal memperbarui pengaturan.");
+      }
+    });
+
+    // ================= OWNER AUTH =================
+    function loginOwner() {
+      const pin = document.getElementById("ownerPinInput").value;
+      if (pin === OWNER_PIN) {
+        document.getElementById("ownerLoginBox").style.display = "none";
+        document.getElementById("ownerDashboard").style.display = "block";
+        showToast("Selamat datang di Owner Panel!");
+      } else {
+        showToast("PIN salah. PIN default: 1234");
+      }
+    }
+    function logoutOwner() {
+      document.getElementById("ownerPinInput").value = "";
+      document.getElementById("ownerLoginBox").style.display = "block";
+      document.getElementById("ownerDashboard").style.display = "none";
+    }
+
+    // ================= DATABASE CONFIG =================
+    function saveScriptUrl() {
+      const url = document.getElementById("scriptUrlInput").value.trim();
+      SCRIPT_URL = url;
+      localStorage.setItem("senjara_script_url", url);
+      showToast("URL Web App disimpan!");
+      fetchFromSheets();
+    }
+
+    function downloadBackup() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "senjara_makeup_backup.json";
+      a.click();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+    function escapeAttr(str) {
+      return String(str || "").replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
