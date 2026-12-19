@@ -51,14 +51,20 @@
     }
     .brand-title { font-size: 1.55rem; font-weight: 700; color: var(--rose-dark); line-height: 1; }
     .brand-sub { font-size: 0.72rem; letter-spacing: 0.14em; color: var(--muted); }
-    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .tab-btn {
       border: 1px solid var(--border); background: var(--surface);
-      color: var(--text); padding: 8px 20px; border-radius: 999px;
-      font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: 0.2s;
+      color: var(--text); padding: 8px 18px; border-radius: 999px;
+      font-size: 0.86rem; font-weight: 600; cursor: pointer; transition: 0.2s;
     }
     .tab-btn.active {
       background: var(--rose); border-color: var(--rose); color: #fff;
+    }
+    .tab-btn.owner-btn {
+      border-color: var(--gold); color: var(--rose-dark);
+    }
+    .tab-btn.owner-btn.active {
+      background: var(--text); border-color: var(--text); color: #fff;
     }
     .tab-btn:hover:not(.active) { border-color: var(--rose); color: var(--rose-dark); }
 
@@ -86,14 +92,15 @@
     /* Buttons */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      border: none; border-radius: 999px; padding: 11px 22px;
-      font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: 0.2s;
+      border: none; border-radius: 999px; padding: 10px 22px;
+      font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: 0.2s;
     }
     .btn-primary { background: var(--rose); color: #fff; }
     .btn-primary:hover { background: var(--rose-dark); }
     .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
     .btn-outline:hover { border-color: var(--rose); color: var(--rose-dark); }
-    .btn-sm { padding: 8px 16px; font-size: 0.82rem; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 7px 14px; font-size: 0.8rem; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     /* Section Headers */
@@ -118,20 +125,23 @@
     .price-tag { font-size: 1.45rem; font-weight: 700; color: var(--rose-dark); margin: 8px 0; }
     .meta { font-size: 0.86rem; color: var(--muted); margin-bottom: 8px; }
 
-    /* Gallery Cards (Home) */
+    /* Gallery Cards */
     .gallery-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px;
     }
     .gallery-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+      display: flex; flex-direction: column;
     }
     .gallery-card img {
-      width: 100%; height: 260px; object-fit: cover; display: block;
+      width: 100%; height: 250px; object-fit: cover; display: block;
       background: var(--surface-soft);
     }
-    .gallery-caption { padding: 14px 16px; }
-    .gallery-caption h4 { font-size: 1.15rem; font-family: 'Cormorant Garamond', serif; color: var(--rose-dark); }
+    .gallery-caption {
+      padding: 14px 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .gallery-caption h4 { font-size: 1.2rem; font-family: 'Cormorant Garamond', serif; color: var(--rose-dark); }
     .gallery-caption p { font-size: 0.82rem; color: var(--muted); }
 
     /* Social Cards */
@@ -194,7 +204,11 @@
       border-radius: 10px; font-family: inherit; font-size: 0.92rem; background: #fff;
     }
     input:focus, textarea:focus, select:focus { outline: none; border-color: var(--rose); }
-    textarea { resize: vertical; min-height: 90px; }
+    textarea { resize: vertical; min-height: 82px; }
+    .preview-img {
+      width: 100%; max-height: 220px; object-fit: cover; border-radius: 12px;
+      border: 1px dashed var(--border); margin-top: 8px; display: none; background: var(--surface-soft);
+    }
 
     /* Review items */
     .review-list { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
@@ -233,10 +247,6 @@
       text-align: center; padding: 24px 20px; border-top: 1px solid var(--border);
       color: var(--muted); font-size: 0.85rem;
     }
-    .footer-owner-link {
-      background: none; border: none; color: var(--muted); font-size: 0.76rem;
-      cursor: pointer; text-decoration: underline; margin-top: 6px;
-    }
   </style>
 </head>
 <body>
@@ -252,6 +262,7 @@
         <button class="tab-btn active" onclick="switchView('home')">Home</button>
         <button class="tab-btn" onclick="switchView('pricelist')">Price List</button>
         <button class="tab-btn" onclick="switchView('testimoni')">Testimoni</button>
+        <button class="tab-btn owner-btn" onclick="switchView('owner')">Owner</button>
       </nav>
     </div>
   </header>
@@ -261,9 +272,9 @@
     <!-- ======================== 1. HOME ======================== -->
     <section id="view-home" class="view active">
       <div class="hero">
-        <div class="hero-eyebrow">Professional Makeup Artist</div>
-        <h1 class="serif">SENJARA MAKEUP</h1>
-        <p>Menghadirkan riasan yang anggun, flawless, dan tahan lama untuk setiap momen berharga Anda — mulai dari Reguler Makeup, Wisuda, hingga Engagement.</p>
+        <div class="hero-eyebrow" id="heroEyebrow">Professional Makeup Artist</div>
+        <h1 class="serif" id="heroTitle">SENJARA MAKEUP</h1>
+        <p id="heroDesc">Menghadirkan riasan yang anggun, flawless, dan tahan lama untuk setiap momen berharga Anda — mulai dari Reguler Makeup, Wisuda, hingga Engagement.</p>
         <div class="hero-actions">
           <button class="btn btn-primary" onclick="switchView('pricelist')">Lihat Price List</button>
           <a id="waHeroBtn" href="https://wa.me/6285702164703" target="_blank" class="btn btn-outline">Booking via WhatsApp</a>
@@ -275,22 +286,22 @@
         <div class="grid-2" style="align-items:center;">
           <div>
             <span class="badge">Profil</span>
-            <h2 class="serif" style="font-size:2.1rem; color:var(--rose-dark); margin-bottom:10px;">Tentang Senjara Makeup</h2>
-            <p class="meta" style="font-size:0.95rem; line-height:1.8;">
-              <strong>SENJARA MAKEUP (@BYARAMAKEUP)</strong> adalah layanan Makeup Artist profesional yang mengutamakan detail, kenyamanan klien, dan penggunaan produk berkualitas pilihan agar hasil riasan tampak natural, segar, serta tahan lama sepanjang acara.
+            <h2 class="serif" style="font-size:2.1rem; color:var(--rose-dark); margin-bottom:10px;" id="aboutTitle">Tentang Senjara Makeup</h2>
+            <p class="meta" style="font-size:0.95rem; line-height:1.8;" id="aboutDesc">
+              SENJARA MAKEUP (@BYARAMAKEUP) adalah layanan Makeup Artist profesional yang mengutamakan detail, kenyamanan klien, dan penggunaan produk berkualitas pilihan agar hasil riasan tampak natural, segar, serta tahan lama sepanjang acara.
             </p>
-            <p class="meta" style="font-size:0.95rem; line-height:1.8; margin-bottom:0;">
-              Tersedia layanan <em>Free Hijab Do Simpel</em> dan <em>Free Home Service</em> maksimal 5 km dari lokasi MUA.
+            <p class="meta" style="font-size:0.95rem; line-height:1.8; margin-bottom:0;" id="aboutNote">
+              Tersedia layanan Free Hijab Do Simpel dan Free Home Service maksimal 5 km dari lokasi MUA.
             </p>
           </div>
           <div style="background:var(--surface-soft); border-radius:16px; padding:24px; text-align:center;">
             <div class="serif" style="font-size:1.5rem; color:var(--rose-dark); font-weight:700;">Layanan Utama</div>
-            <p class="meta" style="margin-top:8px;">Reguler Makeup • Wisuda • Engagement • Bridesmaid • Kondangan • Mom/Sister of Bride</p>
+            <p class="meta" style="margin-top:8px;" id="mainServicesText">Reguler Makeup • Wisuda • Engagement • Bridesmaid • Kondangan • Mom/Sister of Bride</p>
           </div>
         </div>
       </div>
 
-      <!-- FOTO SERTIFIKASI -->
+      <!-- FOTO SERTIFIKASI (OTOMATIS DARI GALLERY) -->
       <div class="section">
         <div class="section-head">
           <div>
@@ -298,25 +309,10 @@
             <p>Dokumentasi pelatihan dan sertifikasi profesional untuk menjamin kualitas layanan terbaik.</p>
           </div>
         </div>
-        <div class="gallery-grid">
-          <div class="gallery-card">
-            <img src="https://placehold.co/600x420/F3ECE5/7F5050?text=Foto+Sertifikasi+1" alt="Sertifikasi Makeup 1" />
-            <div class="gallery-caption">
-              <h4>Sertifikasi MUA Profesional</h4>
-              <p>Ganti link gambar ini dengan foto sertifikat Anda.</p>
-            </div>
-          </div>
-          <div class="gallery-card">
-            <img src="https://placehold.co/600x420/EFE1D8/7F5050?text=Foto+Sertifikasi+2" alt="Sertifikasi Makeup 2" />
-            <div class="gallery-caption">
-              <h4>Workshop & Kelas Makeup</h4>
-              <p>Ganti link gambar ini dengan foto kegiatan kelas Anda.</p>
-            </div>
-          </div>
-        </div>
+        <div class="gallery-grid" id="certGalleryGrid"></div>
       </div>
 
-      <!-- FOTO SAAT MAKEUP -->
+      <!-- FOTO SAAT MAKEUP (OTOMATIS DARI GALLERY) -->
       <div class="section">
         <div class="section-head">
           <div>
@@ -324,29 +320,7 @@
             <p>Momen proses periasan dan hasil karya SENJARA MAKEUP pada klien.</p>
           </div>
         </div>
-        <div class="gallery-grid">
-          <div class="gallery-card">
-            <img src="https://placehold.co/600x420/F5ECE4/7F5050?text=Foto+Saat+Makeup+1" alt="Proses Makeup 1" />
-            <div class="gallery-caption">
-              <h4>Reguler & Party Makeup</h4>
-              <p>Ganti link gambar ini dengan foto saat Anda merias klien.</p>
-            </div>
-          </div>
-          <div class="gallery-card">
-            <img src="https://placehold.co/600x420/F3ECE5/7F5050?text=Foto+Saat+Makeup+2" alt="Proses Makeup 2" />
-            <div class="gallery-caption">
-              <h4>Makeup Wisuda</h4>
-              <p>Ganti link gambar ini dengan foto hasil makeup wisuda.</p>
-            </div>
-          </div>
-          <div class="gallery-card">
-            <img src="https://placehold.co/600x420/EFE1D8/7F5050?text=Foto+Saat+Makeup+3" alt="Proses Makeup 3" />
-            <div class="gallery-caption">
-              <h4>Engagement Makeup</h4>
-              <p>Ganti link gambar ini dengan foto hasil makeup lamaran.</p>
-            </div>
-          </div>
-        </div>
+        <div class="gallery-grid" id="makeupGalleryGrid"></div>
       </div>
 
       <!-- MEDIA SOSIAL -->
@@ -484,24 +458,24 @@
       </div>
     </section>
 
-    <!-- ======================== OWNER PANEL (TERSEMBUNYI) ======================== -->
+    <!-- ======================== 4. OWNER PANEL ======================== -->
     <section id="view-owner" class="view">
       <div id="ownerLoginBox" class="card" style="max-width:420px; margin:40px auto; text-align:center;">
-        <h2 class="serif" style="font-size:2rem; color:var(--rose-dark); margin-bottom:6px;">Owner Panel</h2>
-        <p class="meta" style="margin-bottom:18px;">Masukkan PIN Owner untuk mengelola data website. (PIN default: <strong>1234</strong>)</p>
+        <h2 class="serif" style="font-size:2rem; color:var(--rose-dark); margin-bottom:6px;">Mode Owner</h2>
+        <p class="meta" style="margin-bottom:18px;">Masukkan PIN untuk mengedit kalimat, upload, ganti, dan hapus foto. (PIN default: <strong>1234</strong>)</p>
         <div class="form-group">
           <input type="password" id="ownerPinInput" placeholder="Masukkan PIN" style="text-align:center; letter-spacing:4px;" />
         </div>
-        <button class="btn btn-primary" style="width:100%;" onclick="loginOwner()">Masuk</button>
+        <button class="btn btn-primary" style="width:100%;" onclick="loginOwner()">Masuk Owner</button>
       </div>
 
       <div id="ownerDashboard" style="display:none;">
         <div class="section-head">
           <div>
             <h2>Dashboard Owner</h2>
-            <p>Kelola ulasan, harga paket, dan koneksi Google Sheets.</p>
+            <p>Edit kalimat website, kelola foto galeri, balas ulasan, dan sinkronisasi Google Sheets.</p>
           </div>
-          <button class="btn btn-outline btn-sm" onclick="logoutOwner()">Keluar</button>
+          <button class="btn btn-outline btn-sm" onclick="logoutOwner()">Keluar Owner</button>
         </div>
 
         <div class="kpi-grid">
@@ -518,11 +492,12 @@
             <div class="kpi-val" id="kpiFivePct">0%</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">Total Layanan</div>
-            <div class="kpi-val" id="kpiServices">0</div>
+            <div class="kpi-label">Total Foto Galeri</div>
+            <div class="kpi-val" id="kpiPhotos">0</div>
           </div>
         </div>
 
+        <!-- KONEKSI DATABASE -->
         <div class="card" style="margin-bottom:24px;">
           <h3 class="serif" style="font-size:1.5rem; margin-bottom:10px;">Koneksi Google Sheets Web App</h3>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -531,8 +506,95 @@
           </div>
         </div>
 
+        <!-- EDIT KALIMAT & KETERANGAN -->
+        <div class="card" style="margin-bottom:24px;">
+          <h3 class="serif" style="font-size:1.7rem; color:var(--rose-dark); margin-bottom:14px;">Edit Kalimat & Keterangan Website</h3>
+          <form id="editTextsForm">
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Teks Kecil Atas (Hero Eyebrow)</label>
+                <input type="text" id="inHeroEyebrow" />
+              </div>
+              <div class="form-group">
+                <label>Judul Utama (Hero Title)</label>
+                <input type="text" id="inHeroTitle" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Deskripsi Utama (Hero Description)</label>
+              <textarea id="inHeroDesc"></textarea>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Judul Profil</label>
+                <input type="text" id="inAboutTitle" />
+              </div>
+              <div class="form-group">
+                <label>Layanan Utama (Kotak Kanan)</label>
+                <input type="text" id="inMainServices" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Isi Keterangan Profil</label>
+              <textarea id="inAboutDesc"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Catatan Tambahan Profil</label>
+              <input type="text" id="inAboutNote" />
+            </div>
+            <button type="submit" class="btn btn-primary" id="saveTextsBtn">Simpan Semua Kalimat</button>
+          </form>
+        </div>
+
+        <!-- UPLOAD / EDIT FOTO -->
+        <div class="card" style="margin-bottom:24px;">
+          <h3 class="serif" style="font-size:1.7rem; color:var(--rose-dark); margin-bottom:14px;" id="photoFormTitle">Upload / Tambah Foto Baru</h3>
+          <form id="photoForm">
+            <input type="hidden" id="editPhotoId" value="" />
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Kategori Foto</label>
+                <select id="fotoKategori">
+                  <option value="Makeup">Galeri Saat Makeup</option>
+                  <option value="Sertifikasi">Sertifikasi & Pencapaian</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Judul Foto</label>
+                <input type="text" id="fotoJudul" placeholder="Contoh: Makeup Wisuda Flawless" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Keterangan Foto</label>
+              <textarea id="fotoDeskripsi" placeholder="Tulis keterangan singkat..."></textarea>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label>Upload Foto dari HP / Laptop (Otomatis Kompres)</label>
+                <input type="file" id="fotoFile" accept="image/*" onchange="handleFileSelect(event)" />
+              </div>
+              <div class="form-group">
+                <label>Atau Tempel Link Foto (URL)</label>
+                <input type="url" id="fotoUrl" placeholder="https://..." oninput="previewFromUrl()" />
+              </div>
+            </div>
+            <img id="imgPreview" class="preview-img" alt="Preview Foto" />
+            <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary" id="savePhotoBtn">Upload & Simpan Foto</button>
+              <button type="button" class="btn btn-outline" id="cancelEditPhotoBtn" style="display:none;" onclick="resetPhotoForm()">Batal Edit</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- DAFTAR FOTO UNTUK EDIT / GANTI / HAPUS -->
+        <div class="card" style="margin-bottom:24px;">
+          <h3 class="serif" style="font-size:1.7rem; color:var(--rose-dark); margin-bottom:14px;">Kelola Foto (Edit, Ganti, Hapus)</h3>
+          <div class="gallery-grid" id="ownerGalleryGrid"></div>
+        </div>
+
+        <!-- BALAS TESTIMONI -->
         <div class="card">
-          <h3 class="serif" style="font-size:1.5rem; margin-bottom:12px;">Balas Testimoni Klien</h3>
+          <h3 class="serif" style="font-size:1.7rem; color:var(--rose-dark); margin-bottom:12px;">Balas Testimoni Klien</h3>
           <div class="review-list" id="ownerReviewList"></div>
         </div>
       </div>
@@ -542,7 +604,6 @@
 
   <footer>
     <div>&copy; 2026 SENJARA MAKEUP (<span id="footerIg">@BYARAMAKEUP</span>)</div>
-    <button class="footer-owner-link" onclick="switchView('owner')">Akses Owner</button>
   </footer>
 
   <div class="toast" id="toast"></div>
@@ -553,8 +614,8 @@
     const OWNER_PIN = "1234";
 
     let SCRIPT_URL = localStorage.getItem("senjara_script_url") || DEFAULT_SCRIPT_URL;
+    let currentImageData = "";
 
-    // Data bawaan (harga sudah nominal — bisa diubah langsung dari Google Sheets)
     const FALLBACK_DATA = {
       settings: {
         "Business Name": "SENJARA MAKEUP",
@@ -562,7 +623,14 @@
         "WhatsApp": "0857-0216-4703",
         "Bank Account": "SEABANK a/n Nasibah Azzahra 9010-6409-3969",
         "Products Used on Client": "ESQA, HAQUHARA, GRUPIR, OMG, FOCALLURE, Inez, ULTIMA II, Luxcrime, REVLON, Wardah, SOMETHINC, AZZURA, LT PRO, MERCREDI, PRAMY, MOTHER OF PEARL, MAYBELLINE NEW YORK",
-        "Terms and Conditions": "DP maksimal 50k untuk booking tanggal acara; Jika melakukan pembatalan layanan, uang DP yang sudah masuk tidak dapat dikembalikan (hangus); Pelunasan pembayaran dapat dilakukan pada hari H acara atau H-1 acara; Pembayaran dapat dilakukan melalui transfer ke rekening SEABANK a/n Nasibah Azzahra 9010-6409-3969; Perubahan waktu atau lokasi harus diinformasikan minimal 2 hari sebelumnya dan maksimal 1x reschedule; Klien menyediakan meja kurang lebih setinggi pinggang orang dewasa dan 2 bangku untuk menjaga kenyamanan selama proses makeup"
+        "Terms and Conditions": "DP maksimal 50k untuk booking tanggal acara; Jika melakukan pembatalan layanan, uang DP yang sudah masuk tidak dapat dikembalikan (hangus); Pelunasan pembayaran dapat dilakukan pada hari H acara atau H-1 acara; Pembayaran dapat dilakukan melalui transfer ke rekening SEABANK a/n Nasibah Azzahra 9010-6409-3969; Perubahan waktu atau lokasi harus diinformasikan minimal 2 hari sebelumnya dan maksimal 1x reschedule; Klien menyediakan meja kurang lebih setinggi pinggang orang dewasa dan 2 bangku untuk menjaga kenyamanan selama proses makeup",
+        "Hero Eyebrow": "Professional Makeup Artist",
+        "Hero Title": "SENJARA MAKEUP",
+        "Hero Desc": "Menghadirkan riasan yang anggun, flawless, dan tahan lama untuk setiap momen berharga Anda — mulai dari Reguler Makeup, Wisuda, hingga Engagement.",
+        "About Title": "Tentang Senjara Makeup",
+        "About Desc": "SENJARA MAKEUP (@BYARAMAKEUP) adalah layanan Makeup Artist profesional yang mengutamakan detail, kenyamanan klien, dan penggunaan produk berkualitas pilihan agar hasil riasan tampak natural, segar, serta tahan lama sepanjang acara.",
+        "About Note": "Tersedia layanan Free Hijab Do Simpel dan Free Home Service maksimal 5 km dari lokasi MUA.",
+        "Main Services": "Reguler Makeup • Wisuda • Engagement • Bridesmaid • Kondangan • Mom/Sister of Bride"
       },
       pricelist: [
         { kategori: "Paket", nama: "Reguler Makeup", harga: "Rp 150.000", durasi: "1 Jam - 1 Jam 15 Menit", detail: "Bridesmaid, Pendamping Wisuda, Kondangan, Party, School Event, Sister/Mom of Bride. Free Hijab Do Simpel & Home Service maks 5km." },
@@ -571,6 +639,10 @@
         { kategori: "Add-On", nama: "Hair Do by Hair Stylish", harga: "Start From Rp 200.000", durasi: "-", detail: "Tambahan untuk semua paket makeup." },
         { kategori: "Add-On", nama: "Hijab Stylish", harga: "Start From Rp 180.000", durasi: "-", detail: "Tambahan untuk semua paket makeup." },
         { kategori: "Add-On", nama: "Softlens Normal", harga: "Rp 50.000", durasi: "-", detail: "Tambahan untuk semua paket makeup." }
+      ],
+      gallery: [
+        { id: "DEF-1", kategori: "Sertifikasi", judul: "Sertifikasi MUA Profesional", deskripsi: "Klik tombol Owner untuk mengganti foto & keterangan ini.", fotoUrl: "https://placehold.co/600x420/F3ECE5/7F5050?text=Foto+Sertifikasi+1" },
+        { id: "DEF-2", kategori: "Makeup", judul: "Makeup Wisuda Flawless", deskripsi: "Klik tombol Owner untuk mengganti foto & keterangan ini.", fotoUrl: "https://placehold.co/600x420/EFE1D8/7F5050?text=Foto+Saat+Makeup+1" }
       ],
       feedback: [
         { row: 5, tanggal: "2026-12-19 10:00", nama: "Dina", rating: 5, komentar: "Makeup wisudanya flawless banget dan tahan seharian!", balasan: "Terima kasih banyak kak Dina!" },
@@ -594,9 +666,8 @@
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("view-" + name).classList.add("active");
-      if (name === "home") document.querySelectorAll(".tab-btn")[0].classList.add("active");
-      if (name === "pricelist") document.querySelectorAll(".tab-btn")[1].classList.add("active");
-      if (name === "testimoni") document.querySelectorAll(".tab-btn")[2].classList.add("active");
+      const map = { home: 0, pricelist: 1, testimoni: 2, owner: 3 };
+      document.querySelectorAll(".tab-btn")[map[name]].classList.add("active");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -614,8 +685,9 @@
         const json = await res.json();
         if (json.status === "success") {
           appData = {
-            settings: json.settings || FALLBACK_DATA.settings,
+            settings: { ...FALLBACK_DATA.settings, ...(json.settings || {}) },
             pricelist: (json.pricelist && json.pricelist.length) ? json.pricelist : FALLBACK_DATA.pricelist,
+            gallery: (json.gallery && json.gallery.length) ? json.gallery : FALLBACK_DATA.gallery,
             feedback: json.feedback || [],
             summary: json.summary || calculateSummary(json.feedback || [])
           };
@@ -644,6 +716,7 @@
     function renderAll() {
       renderSettings();
       renderPricelist();
+      renderGalleries();
       renderFeedback();
       renderOwnerDashboard();
     }
@@ -659,6 +732,14 @@
       document.getElementById("igSocialText").textContent = ig;
       document.getElementById("waSocialText").textContent = wa;
       document.getElementById("bankInfo").textContent = bank;
+
+      document.getElementById("heroEyebrow").textContent = s["Hero Eyebrow"] || "";
+      document.getElementById("heroTitle").textContent = s["Hero Title"] || "SENJARA MAKEUP";
+      document.getElementById("heroDesc").textContent = s["Hero Desc"] || "";
+      document.getElementById("aboutTitle").textContent = s["About Title"] || "";
+      document.getElementById("aboutDesc").textContent = s["About Desc"] || "";
+      document.getElementById("aboutNote").textContent = s["About Note"] || "";
+      document.getElementById("mainServicesText").textContent = s["Main Services"] || "";
 
       const igHandle = ig.replace("@", "").trim();
       document.getElementById("igSocialCard").href = `https://instagram.com/${igHandle}`;
@@ -697,6 +778,43 @@
 
       document.getElementById("paketGrid").innerHTML = paket.map(cardHtml).join("");
       document.getElementById("addonGrid").innerHTML = addon.map(cardHtml).join("");
+    }
+
+    function renderGalleries() {
+      const certs = appData.gallery.filter(g => g.kategori === "Sertifikasi");
+      const makeups = appData.gallery.filter(g => g.kategori !== "Sertifikasi");
+
+      const gCard = (g) => `
+        <div class="gallery-card">
+          <img src="${g.fotoUrl}" alt="${escapeHtml(g.judul)}" />
+          <div class="gallery-caption">
+            <div>
+              <h4>${escapeHtml(g.judul)}</h4>
+              <p>${escapeHtml(g.deskripsi)}</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("certGalleryGrid").innerHTML = certs.map(gCard).join("") || `<p class="meta">Belum ada foto sertifikasi.</p>`;
+      document.getElementById("makeupGalleryGrid").innerHTML = makeups.map(gCard).join("") || `<p class="meta">Belum ada foto makeup.</p>`;
+
+      document.getElementById("ownerGalleryGrid").innerHTML = appData.gallery.map(g => `
+        <div class="gallery-card">
+          <img src="${g.fotoUrl}" alt="${escapeHtml(g.judul)}" />
+          <div class="gallery-caption">
+            <div>
+              <span class="badge">${escapeHtml(g.kategori)}</span>
+              <h4>${escapeHtml(g.judul)}</h4>
+              <p>${escapeHtml(g.deskripsi)}</p>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:12px;">
+              <button class="btn btn-outline btn-sm" onclick="startEditPhoto('${g.id}')">Edit / Ganti</button>
+              <button class="btn btn-danger btn-sm" onclick="deletePhoto('${g.id}')">Hapus</button>
+            </div>
+          </div>
+        </div>
+      `).join("") || `<p class="meta">Belum ada foto di galeri.</p>`;
     }
 
     function renderFeedback() {
@@ -741,7 +859,16 @@
       document.getElementById("kpiTotal").textContent = sum.totalReviews || 0;
       document.getElementById("kpiAvg").textContent = Number(sum.averageRating || 0).toFixed(1);
       document.getElementById("kpiFivePct").textContent = ((sum.percentages && sum.percentages[5]) || 0) + "%";
-      document.getElementById("kpiServices").textContent = appData.pricelist.length;
+      document.getElementById("kpiPhotos").textContent = appData.gallery.length;
+
+      const s = appData.settings || {};
+      document.getElementById("inHeroEyebrow").value = s["Hero Eyebrow"] || "";
+      document.getElementById("inHeroTitle").value = s["Hero Title"] || "";
+      document.getElementById("inHeroDesc").value = s["Hero Desc"] || "";
+      document.getElementById("inAboutTitle").value = s["About Title"] || "";
+      document.getElementById("inAboutDesc").value = s["About Desc"] || "";
+      document.getElementById("inAboutNote").value = s["About Note"] || "";
+      document.getElementById("inMainServices").value = s["Main Services"] || "";
 
       document.getElementById("ownerReviewList").innerHTML = appData.feedback.map((item, idx) => `
         <div class="review-item">
@@ -760,6 +887,179 @@
       `).join("") || `<p class="meta">Belum ada ulasan.</p>`;
     }
 
+    // EDIT KALIMAT & KETERANGAN
+    document.getElementById("editTextsForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const updates = {
+        "Hero Eyebrow": document.getElementById("inHeroEyebrow").value.trim(),
+        "Hero Title": document.getElementById("inHeroTitle").value.trim(),
+        "Hero Desc": document.getElementById("inHeroDesc").value.trim(),
+        "About Title": document.getElementById("inAboutTitle").value.trim(),
+        "About Desc": document.getElementById("inAboutDesc").value.trim(),
+        "About Note": document.getElementById("inAboutNote").value.trim(),
+        "Main Services": document.getElementById("inMainServices").value.trim()
+      };
+      const btn = document.getElementById("saveTextsBtn");
+      btn.disabled = true; btn.textContent = "Menyimpan...";
+      appData.settings = { ...appData.settings, ...updates };
+      renderSettings();
+
+      if (SCRIPT_URL) {
+        try {
+          await fetch(SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify({ action: "updateSettingsBatch", updates })
+          });
+          showToast("Semua kalimat berhasil disimpan ke Google Sheets!");
+        } catch (err) {
+          showToast("Gagal menyimpan ke Sheets.");
+        }
+      } else {
+        showToast("Kalimat diperbarui (mode lokal).");
+      }
+      btn.disabled = false; btn.textContent = "Simpan Semua Kalimat";
+    });
+
+    // KOMPRES FOTO OTOMATIS
+    function handleFileSelect(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const scale = Math.min(1, 700 / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          currentImageData = canvas.toDataURL("image/jpeg", 0.68);
+          document.getElementById("imgPreview").src = currentImageData;
+          document.getElementById("imgPreview").style.display = "block";
+          document.getElementById("fotoUrl").value = "";
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function previewFromUrl() {
+      const url = document.getElementById("fotoUrl").value.trim();
+      if (url) {
+        currentImageData = url;
+        document.getElementById("imgPreview").src = url;
+        document.getElementById("imgPreview").style.display = "block";
+      }
+    }
+
+    // UPLOAD / EDIT / GANTI FOTO
+    document.getElementById("photoForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("editPhotoId").value;
+      const kategori = document.getElementById("fotoKategori").value;
+      const judul = document.getElementById("fotoJudul").value.trim();
+      const deskripsi = document.getElementById("fotoDeskripsi").value.trim();
+      const fotoUrl = currentImageData || document.getElementById("fotoUrl").value.trim();
+
+      if (!fotoUrl) {
+        showToast("Pilih file foto atau isi link URL terlebih dahulu.");
+        return;
+      }
+
+      const btn = document.getElementById("savePhotoBtn");
+      btn.disabled = true; btn.textContent = "Menyimpan...";
+
+      if (!SCRIPT_URL) {
+        if (id) {
+          const idx = appData.gallery.findIndex(g => g.id === id);
+          if (idx > -1) appData.gallery[idx] = { id, kategori, judul, deskripsi, fotoUrl };
+        } else {
+          appData.gallery.unshift({ id: "IMG-" + Date.now(), kategori, judul, deskripsi, fotoUrl });
+        }
+        renderGalleries();
+        document.getElementById("kpiPhotos").textContent = appData.gallery.length;
+        resetPhotoForm();
+        btn.disabled = false; btn.textContent = "Upload & Simpan Foto";
+        showToast("Foto diperbarui (mode lokal).");
+        return;
+      }
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: id ? "editPhoto" : "addPhoto",
+            id, kategori, judul, deskripsi, fotoUrl
+          })
+        });
+        const json = await res.json();
+        if (json.status === "success") {
+          appData.gallery = json.gallery || [];
+          renderGalleries();
+          document.getElementById("kpiPhotos").textContent = appData.gallery.length;
+          resetPhotoForm();
+          showToast(id ? "Foto & keterangan berhasil diperbarui!" : "Foto baru berhasil diupload!");
+        }
+      } catch (err) {
+        showToast("Gagal menyimpan foto ke Google Sheets.");
+      }
+      btn.disabled = false; btn.textContent = "Upload & Simpan Foto";
+    });
+
+    function startEditPhoto(id) {
+      const g = appData.gallery.find(x => x.id === id);
+      if (!g) return;
+      document.getElementById("editPhotoId").value = g.id;
+      document.getElementById("fotoKategori").value = g.kategori;
+      document.getElementById("fotoJudul").value = g.judul;
+      document.getElementById("fotoDeskripsi").value = g.deskripsi;
+      document.getElementById("fotoUrl").value = g.fotoUrl.startsWith("http") ? g.fotoUrl : "";
+      currentImageData = g.fotoUrl;
+      document.getElementById("imgPreview").src = g.fotoUrl;
+      document.getElementById("imgPreview").style.display = "block";
+      document.getElementById("photoFormTitle").textContent = "Edit / Ganti Foto";
+      document.getElementById("savePhotoBtn").textContent = "Simpan Perubahan Foto";
+      document.getElementById("cancelEditPhotoBtn").style.display = "inline-block";
+      document.getElementById("photoForm").scrollIntoView({ behavior: "smooth" });
+    }
+
+    async function deletePhoto(id) {
+      if (!confirm("Yakin ingin menghapus foto ini?")) return;
+      if (!SCRIPT_URL) {
+        appData.gallery = appData.gallery.filter(x => x.id !== id);
+        renderGalleries();
+        document.getElementById("kpiPhotos").textContent = appData.gallery.length;
+        showToast("Foto dihapus.");
+        return;
+      }
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "deletePhoto", id })
+        });
+        const json = await res.json();
+        if (json.status === "success") {
+          appData.gallery = json.gallery || [];
+          renderGalleries();
+          document.getElementById("kpiPhotos").textContent = appData.gallery.length;
+          showToast("Foto berhasil dihapus.");
+        }
+      } catch (err) {
+        showToast("Gagal menghapus foto.");
+      }
+    }
+
+    function resetPhotoForm() {
+      document.getElementById("photoForm").reset();
+      document.getElementById("editPhotoId").value = "";
+      currentImageData = "";
+      document.getElementById("imgPreview").style.display = "none";
+      document.getElementById("photoFormTitle").textContent = "Upload / Tambah Foto Baru";
+      document.getElementById("savePhotoBtn").textContent = "Upload & Simpan Foto";
+      document.getElementById("cancelEditPhotoBtn").style.display = "none";
+    }
+
+    // FEEDBACK & RATING
     function initStarPicker() {
       const btns = document.querySelectorAll("#starPicker button");
       btns.forEach(btn => {
