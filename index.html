@@ -189,10 +189,28 @@
       width: 10px; height: 10px; border-radius: 50%; background: #C29A63;
     }
 
-    /* Gallery - Sertifikasi & Pencapaian */
-    .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; align-items: start; }
-    .cert-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
-    .cert-card img { width: 100%; height: auto; display: block; object-fit: contain; background: var(--surface-soft); }
+    /* Gallery - Sertifikasi & Pencapaian (Ukuran Rapi & Kecil) */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 300px));
+      gap: 18px;
+      align-items: start;
+    }
+    .cert-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      max-width: 320px;
+    }
+    .cert-card img {
+      width: 100%;
+      max-height: 240px;
+      display: block;
+      object-fit: contain;
+      background: var(--surface-soft);
+    }
 
     /* Gallery - Testimoni */
     .testi-photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin-bottom: 28px; }
