@@ -505,6 +505,35 @@
         <div class="grid-3" id="addonGrid"></div>
       </div>
 
+      <!-- FORM ORDER / BOOKING -->
+      <div class="section card" style="border-color: var(--gold);">
+        <span class="badge">Order Online</span>
+        <h2 class="serif" style="font-size:1.9rem; color:var(--rose-dark); margin-bottom:6px;">Form Booking Layanan</h2>
+        <p class="meta" style="margin-bottom:16px;">Isi data di bawah untuk mengunci estimasi harga dan mengirim rincian booking ke admin & arsip Owner.</p>
+        <form id="bookingForm">
+          <div class="grid-2">
+            <div class="form-group"><label for="bkNama">Nama Lengkap</label><input type="text" id="bkNama" placeholder="Contoh: Rina Sari" required /></div>
+            <div class="form-group"><label for="bkAlamat">Alamat Lengkap Acara</label><input type="text" id="bkAlamat" placeholder="Jl. ... / Perumahan ..." required /></div>
+          </div>
+          <div class="grid-3">
+            <div class="form-group"><label for="bkPaket">Pilih Paket Makeup</label><select id="bkPaket" required onchange="updateBookingEstimate()"></select></div>
+            <div class="form-group"><label for="bkOrang">Jumlah Orang</label><input type="number" id="bkOrang" min="1" value="1" required oninput="updateBookingEstimate()" /></div>
+            <div class="form-group"><label for="bkTanggal">Tanggal Booking</label><input type="date" id="bkTanggal" required /></div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group"><label for="bkWaktu">Waktu Mulai Acara (WIB)</label><input type="time" id="bkWaktu" required /></div>
+            <div class="form-group"><label>Pilih Add-On (Opsional)</label><div id="bkAddonList" style="display:flex; flex-direction:column; gap:6px; padding-top:4px; font-size:0.88rem;"></div></div>
+          </div>
+          <div style="background:var(--surface-soft); border:1px dashed var(--gold); border-radius:12px; padding:14px 16px; margin:8px 0 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span style="font-size:0.9rem; color:var(--muted);">Estimasi Total Pembayaran</span>
+            <strong id="bkEstimasiText" style="font-size:1.35rem; color:var(--rose-dark);">Rp 0</strong>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary" id="submitBookingBtn">Simpan Booking & Kirim WA</button>
+          </div>
+        </form>
+      </div>
+
       <div class="section">
         <div class="payment-box">
           <span class="badge">Pembayaran</span>
@@ -678,7 +707,7 @@
         <div class="section-head">
           <div>
             <h2>Dashboard Owner</h2>
-            <p>Edit semua kalimat, jangkauan layanan, harga pricelist, foto, serta balas ulasan klien.</p>
+            <p>Edit semua kalimat, jangkauan layanan, harga pricelist, foto, order booking, serta balas ulasan klien.</p>
           </div>
           <button class="btn btn-outline btn-sm" onclick="logoutOwner()">Keluar Owner</button>
         </div>
@@ -688,6 +717,20 @@
           <div class="kpi-card"><div class="kpi-label">Rata-rata Rating</div><div class="kpi-val" id="kpiAvg">0.0</div></div>
           <div class="kpi-card"><div class="kpi-label">Persentase Bintang 5</div><div class="kpi-val" id="kpiFivePct">0%</div></div>
           <div class="kpi-card"><div class="kpi-label">Total Foto Galeri</div><div class="kpi-val" id="kpiPhotos">0</div></div>
+        </div>
+
+        <!-- DAFTAR ORDER / BOOKING (SLIP PDF) -->
+        <div class="card" style="margin-bottom:24px; border-color:var(--gold);">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+            <div>
+              <h3 class="serif" style="font-size:1.7rem; color:var(--rose-dark); margin:0;">Daftar Order & Slip Booking</h3>
+              <p class="meta" style="margin:0;">Tersinkron dengan tab <strong>Bookings</strong> di Google Sheets. Klik tombol PDF untuk mengunduh slip.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="fetchOwnerBookings()">🔄 Muat Ulang</button>
+          </div>
+          <div id="ownerBookingsList" class="review-list">
+            <p class="meta">Belum ada order booking.</p>
+          </div>
         </div>
 
         <!-- KONEKSI DATABASE -->
@@ -887,6 +930,7 @@
         { row: 5, tanggal: "2026-12-19 10:00", nama: "Dina", rating: 5, komentar: "Makeup wisudanya flawless banget dan tahan seharian!", balasan: "Terima kasih banyak kak Dina!" },
         { row: 6, tanggal: "2026-12-18 14:20", nama: "Nadia", rating: 5, komentar: "Tepat waktu dan ramah banget, hasilnya natural elegan.", balasan: "" }
       ],
+      bookings: [],
       summary: { totalReviews: 2, averageRating: 5.0, counts: { 5: 2, 4: 0, 3: 0, 2: 0, 1: 0 }, percentages: { 5: 100, 4: 0, 3: 0, 2: 0, 1: 0 } }
     };
 
@@ -953,6 +997,7 @@
             pricelist: Array.isArray(json.pricelist) && json.pricelist.length ? json.pricelist : FALLBACK_DATA.pricelist,
             gallery: Array.isArray(json.gallery) ? json.gallery : [],
             feedback: Array.isArray(json.feedback) ? json.feedback : [],
+            bookings: Array.isArray(appData.bookings) ? appData.bookings : [],
             summary: json.summary || calculateSummary(json.feedback || [])
           };
           renderAll();
@@ -977,9 +1022,11 @@
       renderSettings();
       renderCoverage();
       renderPricelist();
+      renderBookingOptions();
       renderGalleries();
       renderFeedback();
       renderOwnerDashboard();
+      renderOwnerBookings();
     }
 
     function renderCoverage() {
@@ -1265,6 +1312,7 @@
           document.getElementById("ownerLoginBox").style.display = "none";
           document.getElementById("ownerDashboard").style.display = "block";
           syncOwnerSaveBar("owner");
+          renderOwnerBookings();
         } else showToast("Kode sandi salah.");
         btn.disabled = false; btn.textContent = "Masuk Owner";
         return;
@@ -1282,6 +1330,7 @@
           document.getElementById("ownerLoginBox").style.display = "none";
           document.getElementById("ownerDashboard").style.display = "block";
           syncOwnerSaveBar("owner");
+          await fetchOwnerBookings();
         } else showToast(json.message || "Kode sandi salah.");
       } catch (err) {
         showToast("Gagal memverifikasi kode sandi: " + err.message);
@@ -1396,13 +1445,13 @@
       if (SCRIPT_URL) {
         try {
           const json = await postToScript(payload);
-          if (json.status === "success") { appData.pricelist = json.pricelist || []; renderPricelist(); resetPriceForm(); showToast("Pricelist diperbarui!"); }
+          if (json.status === "success") { appData.pricelist = json.pricelist || []; renderPricelist(); renderBookingOptions(); resetPriceForm(); showToast("Pricelist diperbarui!"); }
           else showToast("Gagal: " + (json.message || "Terjadi kesalahan."));
         } catch (err) { showToast("Gagal terhubung ke server: " + err.message); }
       } else {
         if (row) { const i = appData.pricelist.findIndex(x => x.row == row); if (i > -1) appData.pricelist[i] = { ...payload, row: Number(row) }; }
         else appData.pricelist.push({ ...payload, row: appData.pricelist.length + 2 });
-        renderPricelist(); resetPriceForm(); showToast("Pricelist diperbarui (mode lokal).");
+        renderPricelist(); renderBookingOptions(); resetPriceForm(); showToast("Pricelist diperbarui (mode lokal).");
       }
       btn.disabled = false; btn.textContent = "Tambah Layanan";
     });
@@ -1426,10 +1475,10 @@
       if (SCRIPT_URL) {
         try {
           const json = await postToScript({ action: "deletePricelist", row });
-          if (json.status === "success") { appData.pricelist = json.pricelist || []; renderPricelist(); showToast("Layanan dihapus."); }
+          if (json.status === "success") { appData.pricelist = json.pricelist || []; renderPricelist(); renderBookingOptions(); showToast("Layanan dihapus."); }
           else showToast("Gagal: " + (json.message || "Terjadi kesalahan."));
         } catch (err) { showToast("Gagal terhubung ke server: " + err.message); }
-      } else { appData.pricelist.splice(idx, 1); renderPricelist(); showToast("Layanan dihapus."); }
+      } else { appData.pricelist.splice(idx, 1); renderPricelist(); renderBookingOptions(); showToast("Layanan dihapus."); }
     }
 
     function resetPriceForm() {
@@ -1614,6 +1663,296 @@
         renderAll();
         showToast("Komentar dihapus (mode lokal).");
       }
+    }
+
+    // ================= FITUR BOOKING & SLIP PDF CREAM DOODLE =================
+    function parseRp(str) {
+      const digits = String(str || "").replace(/\D/g, "");
+      return digits ? Number(digits) : 0;
+    }
+
+    function formatRp(num) {
+      return "Rp " + Number(num || 0).toLocaleString("id-ID");
+    }
+
+    function renderBookingOptions() {
+      const sel = document.getElementById("bkPaket");
+      const addonWrap = document.getElementById("bkAddonList");
+      if (!sel || !addonWrap) return;
+
+      const paket = appData.pricelist.filter(i => !i.kategori.toLowerCase().includes("add"));
+      const addons = appData.pricelist.filter(i => i.kategori.toLowerCase().includes("add"));
+
+      sel.innerHTML = paket.map(p =>
+        `<option value="${escapeAttr(p.nama)}" data-price="${parseRp(p.harga)}">${escapeHtml(p.nama)} (${escapeHtml(p.harga)})</option>`
+      ).join("");
+
+      addonWrap.innerHTML = addons.map((a) => `
+        <label style="display:flex; align-items:center; gap:8px; font-weight:500; margin:0; cursor:pointer;">
+          <input type="checkbox" class="bk-addon-cb" style="width:auto;" data-name="${escapeAttr(a.nama)}" data-price="${parseRp(a.harga)}" onchange="updateBookingEstimate()" />
+          <span>${escapeHtml(a.nama)} (${escapeHtml(a.harga)})</span>
+        </label>
+      `).join("") || `<span class="meta">Tidak ada add-on.</span>`;
+
+      updateBookingEstimate();
+    }
+
+    function updateBookingEstimate() {
+      const sel = document.getElementById("bkPaket");
+      if (!sel || !sel.selectedOptions.length) return;
+      const basePrice = Number(sel.selectedOptions[0].dataset.price || 0);
+      const orang = Math.max(1, Number(document.getElementById("bkOrang").value || 1));
+      let addonSum = 0;
+      document.querySelectorAll(".bk-addon-cb:checked").forEach(cb => {
+        addonSum += Number(cb.dataset.price || 0);
+      });
+      const total = (basePrice * orang) + addonSum;
+      document.getElementById("bkEstimasiText").textContent = formatRp(total);
+    }
+
+    document.getElementById("bookingForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const sel = document.getElementById("bkPaket");
+      const paketNama = sel.value;
+      const basePrice = Number(sel.selectedOptions[0]?.dataset.price || 0);
+      const orang = Math.max(1, Number(document.getElementById("bkOrang").value || 1));
+
+      const chosenAddons = [];
+      let addonSum = 0;
+      document.querySelectorAll(".bk-addon-cb:checked").forEach(cb => {
+        chosenAddons.push(cb.dataset.name);
+        addonSum += Number(cb.dataset.price || 0);
+      });
+
+      const booking = {
+        id: "SJR-" + Date.now().toString().slice(-6),
+        nama: document.getElementById("bkNama").value.trim(),
+        alamat: document.getElementById("bkAlamat").value.trim(),
+        paket: paketNama,
+        addons: chosenAddons.length ? chosenAddons.join(", ") : "-",
+        orang,
+        tanggal: document.getElementById("bkTanggal").value,
+        waktu: document.getElementById("bkWaktu").value,
+        total: (basePrice * orang) + addonSum,
+        status: "Menunggu DP"
+      };
+
+      const btn = document.getElementById("submitBookingBtn");
+      btn.disabled = true; btn.textContent = "Menyimpan...";
+
+      try {
+        if (SCRIPT_URL) {
+          await postToScript({ action: "addBooking", booking });
+        }
+        if (!Array.isArray(appData.bookings)) appData.bookings = [];
+        appData.bookings.unshift(booking);
+        renderOwnerBookings();
+        e.target.reset();
+        updateBookingEstimate();
+        showToast("Booking berhasil disimpan! Mengarahkan ke WhatsApp...");
+
+        const wa = (appData.settings["WhatsApp"] || "0857-0216-4703").replace(/\D/g, "").replace(/^0/, "62");
+        const msg = [
+          `Halo Senjara Makeup, saya ingin booking layanan:`,
+          `ID: ${booking.id}`,
+          `Nama: ${booking.nama}`,
+          `Alamat: ${booking.alamat}`,
+          `Paket: ${booking.paket} (${booking.orang} orang)`,
+          `Add-On: ${booking.addons}`,
+          `Jadwal: ${booking.tanggal} pukul ${booking.waktu} WIB`,
+          `Estimasi Total: ${formatRp(booking.total)}`
+        ].join("\n");
+        window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, "_blank");
+      } catch (err) {
+        showToast("Gagal menyimpan booking: " + err.message);
+      }
+
+      btn.disabled = false; btn.textContent = "Simpan Booking & Kirim WA";
+    });
+
+    async function fetchOwnerBookings() {
+      if (!SCRIPT_URL || !activeOwnerPin) return;
+      try {
+        const json = await postToScript({ action: "getBookings", pin: activeOwnerPin });
+        if (json.status === "success") {
+          appData.bookings = json.bookings || [];
+          renderOwnerBookings();
+        }
+      } catch (err) {
+        showToast("Gagal memuat daftar booking.");
+      }
+    }
+
+    function renderOwnerBookings() {
+      const wrap = document.getElementById("ownerBookingsList");
+      if (!wrap) return;
+      const list = Array.isArray(appData.bookings) ? appData.bookings : [];
+      if (!list.length) {
+        wrap.innerHTML = `<p class="meta">Belum ada order booking.</p>`;
+        return;
+      }
+      wrap.innerHTML = list.map((b, idx) => `
+        <div class="review-item">
+          <div class="review-top">
+            <div>
+              <span class="badge">${escapeHtml(b.id)}</span>
+              <div class="review-name">${escapeHtml(b.nama)} — ${escapeHtml(b.paket)} (${Number(b.orang || 1)} orang)</div>
+              <div class="meta" style="margin:2px 0 0;">Jadwal: ${escapeHtml(b.tanggal)} • ${escapeHtml(b.waktu)} WIB | Add-On: ${escapeHtml(b.addons || "-")}</div>
+              <div class="meta" style="margin:2px 0 0;">Alamat: ${escapeHtml(b.alamat)}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-weight:700; color:var(--rose-dark);">${formatRp(b.total)}</div>
+              <span class="badge" style="margin-top:4px;">${escapeHtml(b.status || "Menunggu DP")}</span>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="downloadBookingSlipPdf(${idx})">📄 Unduh Slip PDF</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="updateBookingStatus('${escapeAttr(b.id)}', 'Terkonfirmasi')">Tandai Terkonfirmasi</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteBooking('${escapeAttr(b.id)}')">Hapus</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function updateBookingStatus(id, status) {
+      if (!SCRIPT_URL || !activeOwnerPin) return;
+      try {
+        const json = await postToScript({ action: "updateBookingStatus", pin: activeOwnerPin, id, status });
+        if (json.status === "success") {
+          appData.bookings = json.bookings || [];
+          renderOwnerBookings();
+          showToast("Status booking diperbarui!");
+        }
+      } catch (err) {
+        showToast("Gagal memperbarui status: " + err.message);
+      }
+    }
+
+    async function deleteBooking(id) {
+      if (!confirm("Hapus data booking ini?")) return;
+      if (!SCRIPT_URL || !activeOwnerPin) return;
+      try {
+        const json = await postToScript({ action: "deleteBooking", pin: activeOwnerPin, id });
+        if (json.status === "success") {
+          appData.bookings = json.bookings || [];
+          renderOwnerBookings();
+          showToast("Booking dihapus.");
+        }
+      } catch (err) {
+        showToast("Gagal menghapus booking: " + err.message);
+      }
+    }
+
+    function downloadBookingSlipPdf(idx) {
+      const b = (appData.bookings || [])[idx];
+      if (!b) return;
+      const s = appData.settings || {};
+      const orang = Math.max(1, Number(b.orang || 1));
+      const perPerson = Number(b.total || 0) / orang;
+
+      const doodleHeaderSvg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="760" height="136" viewBox="0 0 760 136" fill="none">
+          <defs>
+            <linearGradient id="creamBanner" x1="0" y1="0" x2="760" y2="136" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F6EFE8"/>
+              <stop offset="55%" stop-color="#FAF6F2"/>
+              <stop offset="100%" stop-color="#EFE1D8"/>
+            </linearGradient>
+          </defs>
+          <rect width="760" height="136" fill="url(#creamBanner)"/>
+          <g stroke="#9E6B6B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.65">
+            <circle cx="46" cy="34" r="6" stroke="#C29A63"/>
+            <path d="M46 21c3 4 3 8 0 11M46 47c-3-4-3-8 0-11M33 34c4-3 8-3 11 0M59 34c-4 3-8 3-11 0" stroke="#C29A63"/>
+            <path d="M36 96c5-8 16-8 21 0-5 8-16 8-21 0z"/>
+            <path d="M46.5 88v16M40 96h13"/>
+            <path d="M114 28l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" stroke="#C29A63"/>
+          </g>
+          <g stroke="#7F5050" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.65">
+            <g transform="translate(652, 22) rotate(18)">
+              <rect x="4" y="20" width="14" height="22" rx="2" fill="#FFFDFB"/>
+              <path d="M7 20V9l8-5v16" fill="#C29A63" fill-opacity="0.35"/>
+              <line x1="4" y1="27" x2="18" y2="27"/>
+            </g>
+            <g transform="translate(702, 62) rotate(-26)">
+              <line x1="9" y1="44" x2="9" y2="22"/>
+              <path d="M4 22c0-7 3-13 5-16 2 3 5 9 5 16z" fill="#9E6B6B" fill-opacity="0.2"/>
+            </g>
+            <path d="M622 104c-3-4-8-3-8 2 0 4 8 8 8 8s8-4 8-8c0-5-5-6-8-2z" stroke="#9E6B6B"/>
+            <path d="M582 34l1.8 4.5 4.5 1.8-4.5 1.8-1.8 4.5-1.8-4.5-4.5-1.8 4.5-1.8z" stroke="#C29A63"/>
+          </g>
+        </svg>
+      `;
+
+      const w = window.open("", "_blank", "width=820,height=760");
+      w.document.write(`
+        <!doctype html><html lang="id"><head><meta charset="utf-8">
+        <title>Slip Booking ${escapeHtml(b.id)}</title>
+        <style>
+          @page { size: A4; margin: 14mm; }
+          * { box-sizing: border-box; }
+          body { font-family: 'Plus Jakarta Sans', Arial, sans-serif; background: #FAF6F2; color: #2C2523; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+          .sheet { max-width: 760px; margin: 0 auto; background: #FAF6F2; border: 1.5px solid #C29A63; border-radius: 16px; overflow: hidden; }
+          .header-wrap { position: relative; border-bottom: 1px solid #E6DDD4; background: #F6EFE8; }
+          .header-wrap svg { display: block; width: 100%; height: 136px; object-fit: cover; }
+          .header-overlay { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: center; padding: 20px 28px; }
+          .brand { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 700; color: #7F5050; line-height: 1.05; letter-spacing: 0.03em; text-shadow: 0 1px 0 rgba(255,253,251,0.85); }
+          .muted { color: #6E625E; font-size: 12px; margin-top: 4px; }
+          .badge { display: inline-block; background: #FFFDFB; border: 1px solid #C29A63; color: #7F5050; padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
+          .body { padding: 22px 26px 26px; background: #FFFDFB; }
+          .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; font-size: 13px; }
+          .box { background: #FAF6F2; border: 1px solid #E6DDD4; border-radius: 12px; padding: 13px 15px; }
+          table { width: 100%; border-collapse: collapse; font-size: 13px; }
+          th, td { padding: 10px 8px; border-bottom: 1px solid #E6DDD4; text-align: left; }
+          th { color: #7F5050; background: #FAF6F2; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+          .num { text-align: right; }
+          .total-row td { font-weight: 700; font-size: 15px; color: #7F5050; background: #FAF6F2; border-bottom: none; padding-top: 13px; }
+          .foot { margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: #FAF6F2; border: 1px dashed #C29A63; font-size: 12px; color: #6E625E; }
+        </style></head>
+        <body>
+          <div class="sheet">
+            <div class="header-wrap">
+              ${doodleHeaderSvg}
+              <div class="header-overlay">
+                <div>
+                  <div class="brand">SENJARA MAKEUP</div>
+                  <div class="muted">${escapeHtml(s["Instagram"] || "@BYARAMAKEUP")} • WA ${escapeHtml(s["WhatsApp"] || "0857-0216-4703")}</div>
+                </div>
+                <div style="text-align:right;">
+                  <span class="badge">${escapeHtml(b.status || "SLIP BOOKING")}</span>
+                  <div style="font-weight:700; margin-top:6px; color:#2C2523;">${escapeHtml(b.id)}</div>
+                </div>
+              </div>
+            </div>
+            <div class="body">
+              <div class="meta-grid">
+                <div class="box">
+                  <div><strong>Klien:</strong> ${escapeHtml(b.nama)}</div>
+                  <div style="margin-top:6px;"><strong>Alamat:</strong> ${escapeHtml(b.alamat)}</div>
+                </div>
+                <div class="box">
+                  <div><strong>Tanggal:</strong> ${escapeHtml(b.tanggal)}</div>
+                  <div style="margin-top:6px;"><strong>Waktu:</strong> ${escapeHtml(b.waktu)} WIB</div>
+                  <div style="margin-top:6px;"><strong>Jumlah Orang:</strong> ${orang} orang</div>
+                </div>
+              </div>
+              <table>
+                <thead><tr><th>Layanan & Add-On</th><th class="num">Qty</th><th class="num">Subtotal</th></tr></thead>
+                <tbody>
+                  <tr><td>${escapeHtml(b.paket)}</td><td class="num">${orang}</td><td class="num">${formatRp(perPerson * orang)}</td></tr>
+                  <tr><td>Add-On: ${escapeHtml(b.addons || "-")}</td><td class="num">-</td><td class="num">Termasuk estimasi</td></tr>
+                  <tr class="total-row"><td colspan="2">Estimasi Total</td><td class="num">${formatRp(b.total)}</td></tr>
+                </tbody>
+              </table>
+              <div class="foot">
+                <div><strong>Pembayaran:</strong> ${escapeHtml(s["Bank Account"] || "SEABANK a/n Nasibah Azzahra 9010-6409-3969")}</div>
+                <div style="margin-top:4px;">DP maksimal 50k untuk mengunci tanggal. Simpan slip ini sebagai arsip booking.</div>
+              </div>
+            </div>
+          </div>
+          <script>window.onload = () => { window.print(); };<\/script>
+        </body></html>
+      `);
+      w.document.close();
     }
 
     function copyRekening() { navigator.clipboard.writeText(document.getElementById("bankInfo").textContent); showToast("Nomor rekening disalin!"); }
