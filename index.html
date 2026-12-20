@@ -6,7 +6,7 @@
   <title>SENJARA MAKEUP — @BYARAMAKEUP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #FAF6F2;
@@ -68,13 +68,25 @@
     .view.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Hero */
+    /* Hero + Doodle Art */
     .hero {
+      position: relative;
+      overflow: hidden;
       background: linear-gradient(135deg, #F5ECE4 0%, #EFE1D8 100%);
       border: 1px solid var(--border);
       border-radius: 24px; padding: 52px 32px; text-align: center;
       margin-bottom: 36px; box-shadow: var(--shadow);
     }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' fill='none' stroke='%239E6B6B' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M30 25l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' stroke='%23C29A63'/%3E%3Cpath d='M120 110l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' stroke='%23C29A63'/%3E%3Cpath d='M110 30c-3-4-8-3-8 2 0 4 8 8 8 8s8-4 8-8c0-5-5-6-8-2z' opacity='0.6'/%3E%3Ccircle cx='45' cy='125' r='2' fill='%23C29A63' stroke='none'/%3E%3C/svg%3E");
+      background-size: 160px 160px;
+    }
+    .hero > * { position: relative; z-index: 1; }
     .hero-eyebrow {
       font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
       color: var(--rose-dark); font-weight: 600; margin-bottom: 10px;
@@ -97,8 +109,27 @@
     .btn-sm { padding: 7px 14px; font-size: 0.8rem; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    /* Section Headers */
-    .section { margin-bottom: 42px; }
+    /* Section + Motif Doodle Art Kecantikan */
+    .section {
+      position: relative;
+      margin-bottom: 42px;
+      border-radius: 20px;
+      padding: 28px 24px;
+      overflow: hidden;
+      background-color: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(230, 221, 212, 0.7);
+    }
+    .section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.45;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' fill='none' stroke='%239E6B6B' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Sparkles --%3E%3Cpath d='M28 20l2 7 7 2-7 2-2 7-2-7-7-2 7-2z' stroke='%23C29A63'/%3E%3Cpath d='M145 128l1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5z' stroke='%23C29A63'/%3E%3C!-- Lipstick --%3E%3Cg transform='translate(115, 22) rotate(22)'%3E%3Crect x='4' y='16' width='12' height='16' rx='2'/%3E%3Cpath d='M6 16V7l8-4v13'/%3E%3Cline x1='4' y1='22' x2='16' y2='22'/%3E%3C/g%3E%3C!-- Makeup Brush --%3E%3Cg transform='translate(22, 105) rotate(-30)'%3E%3Cpath d='M4 34l10-16'/%3E%3Cpath d='M11 15l4 3 5-8-5-4-4 9z'/%3E%3Cpath d='M15 6c2-3 6-4 8-2s1 6-2 8'/%3E%3C/g%3E%3C!-- Mini Heart --%3E%3Cpath d='M86 88c-3-4-9-3-9 2 0 4 9 9 9 9s9-5 9-9c0-5-6-6-9-2z' opacity='0.75'/%3E%3C!-- Dots & Swirls --%3E%3Ccircle cx='65' cy='40' r='1.5' fill='%23C29A63' stroke='none'/%3E%3Ccircle cx='160' cy='76' r='1.5' fill='%239E6B6B' stroke='none'/%3E%3Ccircle cx='98' cy='152' r='1.5' fill='%23C29A63' stroke='none'/%3E%3Cpath d='M46 72c4-3 8 3 12 0' opacity='0.5'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      z-index: 0;
+    }
+    .section > * { position: relative; z-index: 1; }
     .section-head { margin-bottom: 18px; display: flex; align-items: end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .section-head h2 { font-size: 2rem; color: var(--rose-dark); }
     .section-head p { color: var(--muted); font-size: 0.92rem; }
@@ -171,12 +202,51 @@
     .social-icon.ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff; }
     .social-icon.wa { background: #25D366; color: #fff; }
 
-    /* Brand chips */
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      background: var(--surface); border: 1px solid var(--border);
-      padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 500;
+    /* Logo Grid Produk */
+    .brand-logo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
     }
+    .brand-logo-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(44, 37, 35, 0.04);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .brand-logo-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--rose);
+      box-shadow: 0 10px 22px rgba(44, 37, 35, 0.08);
+    }
+    .brand-logo-card img { max-height: 36px; max-width: 120px; object-fit: contain; }
+
+    /* Wordmark Styling Khas Masing-masing Brand */
+    .wm-default { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.06em; color: #2C2523; }
+    .wm-esqa { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.45rem; letter-spacing: 0.22em; color: #1F1A18; }
+    .wm-haquhara { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.14em; color: #222; }
+    .wm-omg { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 900; font-size: 1.35rem; letter-spacing: 0.06em; color: #E53978; }
+    .wm-focallure { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.25rem; letter-spacing: 0.12em; color: #222; }
+    .wm-inez { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 700; font-size: 1.65rem; color: #B81D24; }
+    .wm-ultima { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.2rem; letter-spacing: 0.16em; color: #1A1A1A; }
+    .wm-luxcrime { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: 0.04em; color: #2C2523; text-transform: lowercase; }
+    .wm-revlon { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.15rem; letter-spacing: 0.14em; color: #111; }
+    .wm-wardah { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.55rem; letter-spacing: 0.04em; color: #009999; }
+    .wm-somethinc { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 0.92rem; letter-spacing: 0.1em; color: #111; }
+    .wm-azzura { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.05rem; letter-spacing: 0.12em; color: #4A3B8C; }
+    .wm-ltpro { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.15rem; letter-spacing: 0.08em; color: #7F5050; }
+    .wm-mop { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 0.98rem; letter-spacing: 0.12em; color: #2C2523; }
+    .wm-maybelline { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 0.78rem; letter-spacing: 0.12em; color: #111; line-height: 1.25; }
+    .wm-mercredi { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 700; font-size: 1.35rem; color: #2C2523; }
+    .wm-pramy { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: 0.16em; color: #111; }
+    .wm-grupir { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.12em; color: #3D3532; }
 
     /* Payment Box */
     .payment-box {
@@ -402,7 +472,7 @@
         <div class="section-head">
           <div><h2>Produk yang Digunakan</h2><p>Rangkaian brand terpercaya yang diaplikasikan pada klien.</p></div>
         </div>
-        <div class="chips" id="productChips"></div>
+        <div class="brand-logo-grid" id="productChips"></div>
       </div>
 
       <div class="section card">
@@ -622,6 +692,26 @@
     let SCRIPT_URL = localStorage.getItem("senjara_script_url") || DEFAULT_SCRIPT_URL;
     let currentImageData = "";
 
+    const BRAND_STYLES = {
+      "esqa": { cls: "wm-esqa", label: "ESQA" },
+      "haquhara": { cls: "wm-haquhara", label: "HAQUHARA" },
+      "grupir": { cls: "wm-grupir", label: "GRUPIR" },
+      "omg": { cls: "wm-omg", label: "OMG" },
+      "focallure": { cls: "wm-focallure", label: "FOCALLURE" },
+      "inez": { cls: "wm-inez", label: "Inez" },
+      "ultima ii": { cls: "wm-ultima", label: "ULTIMA II" },
+      "luxcrime": { cls: "wm-luxcrime", label: "luxcrime" },
+      "revlon": { cls: "wm-revlon", label: "REVLON" },
+      "wardah": { cls: "wm-wardah", label: "Wardah" },
+      "somethinc": { cls: "wm-somethinc", label: "SOMETHINC" },
+      "azzura": { cls: "wm-azzura", label: "AZZURA" },
+      "lt pro": { cls: "wm-ltpro", label: "LT PRO" },
+      "mercredi": { cls: "wm-mercredi", label: "Mercredi" },
+      "pramy": { cls: "wm-pramy", label: "PRAMY" },
+      "mother of pearl": { cls: "wm-mop", label: "MOTHER OF<br>PEARL" },
+      "maybelline new york": { cls: "wm-maybelline", label: "MAYBELLINE<br><span style='font-size:0.62rem;font-weight:600;letter-spacing:0.22em;'>NEW YORK</span>" }
+    };
+
     const FALLBACK_DATA = {
       settings: {
         "Business Name": "SENJARA MAKEUP",
@@ -739,7 +829,15 @@
       document.getElementById("waBookingBtn").href = waUrl;
 
       const products = (s["Products Used on Client"] || "").split(",").map(p => p.trim()).filter(Boolean);
-      document.getElementById("productChips").innerHTML = products.map(p => `<span class="chip">${escapeHtml(p)}</span>`).join("");
+      document.getElementById("productChips").innerHTML = products.map(p => {
+        const key = p.toLowerCase();
+        const brand = BRAND_STYLES[key];
+        if (brand) {
+          return `<div class="brand-logo-card"><span class="${brand.cls}">${brand.label}</span></div>`;
+        }
+        return `<div class="brand-logo-card"><span class="wm-default">${escapeHtml(p)}</span></div>`;
+      }).join("");
+
       const tcItems = (s["Terms and Conditions"] || "").split(/\n|;/).map(t => t.trim()).filter(Boolean);
       document.getElementById("tcList").innerHTML = tcItems.map(t => `<li>${escapeHtml(t)}</li>`).join("");
     }
