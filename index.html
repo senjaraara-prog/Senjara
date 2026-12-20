@@ -881,7 +881,7 @@
           appData = {
             settings: { ...FALLBACK_DATA.settings, ...(json.settings || {}) },
             pricelist: Array.isArray(json.pricelist) && json.pricelist.length ? json.pricelist : FALLBACK_DATA.pricelist,
-            gallery: Array.isArray(json.gallery) && json.gallery.length ? json.gallery : FALLBACK_DATA.gallery,
+            gallery: Array.isArray(json.gallery) ? json.gallery : [],
             feedback: Array.isArray(json.feedback) ? json.feedback : [],
             summary: json.summary || calculateSummary(json.feedback || [])
           };
@@ -1108,14 +1108,32 @@
         </div>`).join("");
     }
 
+    function safeImgSrc(url) {
+      const clean = String(url || "").trim();
+      return clean || "https://placehold.co/800x560/F3ECE5/7F5050?text=Foto+Kosong";
+    }
+
     function renderGalleries() {
+      const fallbackImg = "https://placehold.co/800x560/F3ECE5/7F5050?text=Gagal+Memuat+Foto";
       const certs = appData.gallery.filter(g => g.kategori === "Sertifikasi");
       const achieves = appData.gallery.filter(g => g.kategori === "Pencapaian");
       const testis = appData.gallery.filter(g => g.kategori === "Testimoni");
-      document.getElementById("certGalleryGrid").innerHTML = certs.map(g => `<div class="cert-card"><img src="${g.fotoUrl}" alt="${escapeHtml(g.judul)}" /><div class="gallery-caption"><h4>${escapeHtml(g.judul)}</h4><p>${escapeHtml(g.deskripsi)}</p></div></div>`).join("") || `<p class="meta">Belum ada foto sertifikasi.</p>`;
-      document.getElementById("achieveGalleryGrid").innerHTML = achieves.map(g => `<div class="cert-card"><img src="${g.fotoUrl}" alt="${escapeHtml(g.judul)}" /><div class="gallery-caption"><h4>${escapeHtml(g.judul)}</h4><p>${escapeHtml(g.deskripsi)}</p></div></div>`).join("") || `<p class="meta">Belum ada foto pencapaian.</p>`;
-      document.getElementById("testiGalleryGrid").innerHTML = testis.map(g => `<div class="testi-photo-card"><div class="img-wrap-4x3"><img src="${g.fotoUrl}" alt="${escapeHtml(g.judul)}" /></div><div class="gallery-caption"><h4>${escapeHtml(g.judul)}</h4><p>${escapeHtml(g.deskripsi)}</p></div></div>`).join("") || `<p class="meta">Belum ada foto testimoni.</p>`;
-      document.getElementById("ownerGalleryGrid").innerHTML = appData.gallery.map(g => `<div class="testi-photo-card"><div class="img-wrap-4x3"><img src="${g.fotoUrl}" alt="${escapeHtml(g.judul)}" /></div><div class="gallery-caption"><span class="badge">${escapeHtml(g.kategori)}</span><h4>${escapeHtml(g.judul)}</h4><p>${escapeHtml(g.deskripsi)}</p><div style="display:flex; gap:8px; margin-top:10px;"><button class="btn btn-outline btn-sm" onclick="startEditPhoto('${g.id}')">Edit / Ganti</button><button class="btn btn-danger btn-sm" onclick="deletePhoto('${g.id}')">Hapus</button></div></div></div>`).join("") || `<p class="meta">Belum ada foto.</p>`;
+
+      document.getElementById("certGalleryGrid").innerHTML = certs.map(g =>
+        `<div class="cert-card"><img src="${escapeAttr(safeImgSrc(g.fotoUrl))}" alt="${escapeHtml(g.judul)}" onerror="this.onerror=null;this.src='${fallbackImg}';" /><div class="gallery-caption"><h4>${escapeHtml(g.judul)}</h4><p>${escapeHtml(g.deskripsi)}</p></div></div>`
+      ).join("") || `<p class="meta">Belum ada foto sertifikasi.</p>`;
+
+      document.getElementById("achieveGalleryGrid").innerHTML = achieves.map(g =>
+        `<div class="cert-card"><img src="${escapeAttr(safeImgSrc(g.fotoUrl))}" alt="${escapeHtml(g.judul)}" onerror="this.onerror=null;this.src='${fallbackImg}';" /><div class="gallery-caption"><h4>${escapeHtml(g.judul)}</h4><p>${escapeHtml(g.deskripsi)}</p></div></div>`
+      ).join("") || `<p class="meta">Belum ada foto pencapaian.</p>`;
+
+      document.getElementById("testiGalleryGrid").innerHTML = testis.map(g =>
+        `<div class="testi-photo-card"><div class="img-wrap-4x3"><img src="${escapeAttr(safeImgSrc(g.fotoUrl))}" alt="${escapeHtml(g.judul)}" onerror="this.onerror=null;this.src='${fallbackImg}';" /></div><div class="gallery-caption"><h4>${escapeHtml(g.judul)}</h4><p>${escapeHtml(g.deskripsi)}</p></div></div>`
+      ).join("") || `<p class="meta">Belum ada foto testimoni.</p>`;
+
+      document.getElementById("ownerGalleryGrid").innerHTML = appData.gallery.map(g =>
+        `<div class="testi-photo-card"><div class="img-wrap-4x3"><img src="${escapeAttr(safeImgSrc(g.fotoUrl))}" alt="${escapeHtml(g.judul)}" onerror="this.onerror=null;this.src='${fallbackImg}';" /></div><div class="gallery-caption"><span class="badge">${escapeHtml(g.kategori)}</span><h4>${escapeHtml(g.judul)}</h4><p>${escapeHtml(g.deskripsi)}</p><div style="display:flex; gap:8px; margin-top:10px;"><button class="btn btn-outline btn-sm" onclick="startEditPhoto('${escapeAttr(g.id)}')">Edit / Ganti</button><button class="btn btn-danger btn-sm" onclick="deletePhoto('${escapeAttr(g.id)}')">Hapus</button></div></div></div>`
+      ).join("") || `<p class="meta">Belum ada foto.</p>`;
     }
 
     function renderFeedback() {
