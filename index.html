@@ -119,7 +119,7 @@
     .price-tag { font-size: 1.45rem; font-weight: 700; color: var(--rose-dark); margin: 8px 0; }
     .meta { font-size: 0.86rem; color: var(--muted); margin-bottom: 8px; }
 
-    /* Gallery - Sertifikasi (Ukuran Asli, Tidak Terpotong) */
+    /* Gallery - Sertifikasi & Pencapaian (Ukuran Asli, Tidak Terpotong) */
     .cert-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; align-items: start;
     }
@@ -306,15 +306,26 @@
         </div>
       </div>
 
-      <!-- SERTIFIKASI & PENCAPAIAN (UKURAN ASLI, TIDAK TERPOTONG) -->
+      <!-- SERTIFIKASI (UKURAN ASLI, TIDAK TERPOTONG) -->
       <div class="section">
         <div class="section-head">
           <div>
-            <h2>Sertifikasi & Pencapaian</h2>
+            <h2>Sertifikasi</h2>
             <p>Dokumentasi pelatihan dan sertifikasi profesional untuk menjamin kualitas layanan terbaik.</p>
           </div>
         </div>
         <div class="cert-grid" id="certGalleryGrid"></div>
+      </div>
+
+      <!-- PENCAPAIAN (UKURAN ASLI, TIDAK TERPOTONG) -->
+      <div class="section">
+        <div class="section-head">
+          <div>
+            <h2>Pencapaian</h2>
+            <p>Dokumentasi penghargaan, prestasi, dan perjalanan karier SENJARA MAKEUP.</p>
+          </div>
+        </div>
+        <div class="cert-grid" id="achieveGalleryGrid"></div>
       </div>
 
       <!-- MEDIA SOSIAL & KONTAK (DENGAN LOGO) -->
@@ -360,11 +371,11 @@
         <div class="section-head">
           <div>
             <h2>Pricelist</h2>
-            <p>Daftar paket layanan dan tambahan (Add-On) resmi SENJARA MAKEUP.</p>
+            <p>Daftar harga layanan dan tambahan (Add-On) resmi SENJARA MAKEUP.</p>
           </div>
         </div>
 
-        <h3 class="serif" style="font-size:1.5rem; margin-bottom:12px;">Paket Makeup</h3>
+        <h3 class="serif" style="font-size:1.5rem; margin-bottom:12px;">Harga Makeup</h3>
         <div class="grid-3" id="paketGrid"></div>
 
         <h3 class="serif" style="font-size:1.5rem; margin:28px 0 12px;">Add-On (Tambahan)</h3>
@@ -480,7 +491,7 @@
         <div class="section-head">
           <div>
             <h2>Dashboard Owner</h2>
-            <p>Edit semua kalimat, harga pricelist, foto sertifikasi & testimoni, serta balas ulasan klien.</p>
+            <p>Edit semua kalimat, harga pricelist, foto sertifikasi, pencapaian & testimoni, serta balas ulasan klien.</p>
           </div>
           <button class="btn btn-outline btn-sm" onclick="logoutOwner()">Keluar Owner</button>
         </div>
@@ -535,7 +546,10 @@
             <div class="grid-2">
               <div class="form-group">
                 <label>Kategori</label>
-                <select id="plKategori"><option value="Paket">Paket</option><option value="Add-On">Add-On</option></select>
+                <select id="plKategori">
+                  <option value="Harga">Harga</option>
+                  <option value="Add-On">Add-On</option>
+                </select>
               </div>
               <div class="form-group"><label>Nama Layanan</label><input type="text" id="plNama" required /></div>
             </div>
@@ -552,7 +566,7 @@
           <div id="ownerPricelistGrid" class="grid-3"></div>
         </div>
 
-        <!-- UPLOAD / EDIT FOTO (SERTIFIKASI & TESTIMONI) -->
+        <!-- UPLOAD / EDIT FOTO (TESTIMONI, SERTIFIKASI & PENCAPAIAN) -->
         <div class="card" style="margin-bottom:24px;">
           <h3 class="serif" style="font-size:1.7rem; color:var(--rose-dark); margin-bottom:14px;" id="photoFormTitle">Upload / Tambah Foto Baru</h3>
           <form id="photoForm">
@@ -562,7 +576,8 @@
                 <label>Tampilkan di Halaman</label>
                 <select id="fotoKategori">
                   <option value="Testimoni">Testimoni (Rasio 4:3)</option>
-                  <option value="Sertifikasi">Sertifikasi & Pencapaian (Ukuran Asli)</option>
+                  <option value="Sertifikasi">Sertifikasi (Ukuran Asli)</option>
+                  <option value="Pencapaian">Pencapaian (Ukuran Asli)</option>
                 </select>
               </div>
               <div class="form-group"><label>Judul Foto</label><input type="text" id="fotoJudul" required /></div>
@@ -624,16 +639,17 @@
         "Main Services": "Reguler Makeup • Wisuda • Engagement • Bridesmaid • Kondangan • Mom/Sister of Bride"
       },
       pricelist: [
-        { row: 2, kategori: "Paket", nama: "Reguler Makeup", harga: "Rp 150.000", durasi: "1 Jam - 1 Jam 15 Menit", detail: "Bridesmaid, Pendamping Wisuda, Kondangan, Party, School Event, Sister/Mom of Bride. Free Hijab Do Simpel & Home Service maks 5km." },
-        { row: 3, kategori: "Paket", nama: "Wisuda", harga: "Rp 250.000", durasi: "1 Jam 35 Menit", detail: "Free Hijab Do Simpel by MUA & Free Biaya Home Service maksimal 5km dari lokasi MUA." },
-        { row: 4, kategori: "Paket", nama: "Engagement", harga: "Rp 350.000", durasi: "1 Jam 30 Menit - 1 Jam 45 Menit", detail: "Free Hijab Do Simpel by MUA & Free Biaya Home Service maksimal 5km dari lokasi MUA." },
+        { row: 2, kategori: "Harga", nama: "Reguler Makeup", harga: "Rp 150.000", durasi: "1 Jam - 1 Jam 15 Menit", detail: "Bridesmaid, Pendamping Wisuda, Kondangan, Party, School Event, Sister/Mom of Bride. Free Hijab Do Simpel & Home Service maks 5km." },
+        { row: 3, kategori: "Harga", nama: "Wisuda", harga: "Rp 250.000", durasi: "1 Jam 35 Menit", detail: "Free Hijab Do Simpel by MUA & Free Biaya Home Service maksimal 5km dari lokasi MUA." },
+        { row: 4, kategori: "Harga", nama: "Engagement", harga: "Rp 350.000", durasi: "1 Jam 30 Menit - 1 Jam 45 Menit", detail: "Free Hijab Do Simpel by MUA & Free Biaya Home Service maksimal 5km dari lokasi MUA." },
         { row: 5, kategori: "Add-On", nama: "Hair Do by Hair Stylish", harga: "Start From Rp 200.000", durasi: "-", detail: "Tambahan untuk semua paket makeup." },
         { row: 6, kategori: "Add-On", nama: "Hijab Stylish", harga: "Start From Rp 180.000", durasi: "-", detail: "Tambahan untuk semua paket makeup." },
         { row: 7, kategori: "Add-On", nama: "Softlens Normal", harga: "Rp 50.000", durasi: "-", detail: "Tambahan untuk semua paket makeup." }
       ],
       gallery: [
         { id: "DEF-1", kategori: "Sertifikasi", judul: "Sertifikasi MUA Profesional", deskripsi: "Dokumentasi pelatihan dan sertifikasi profesional.", fotoUrl: "https://placehold.co/800x560/F3ECE5/7F5050?text=Foto+Sertifikasi" },
-        { id: "DEF-2", kategori: "Testimoni", judul: "Makeup Wisuda Flawless", deskripsi: "Tampilan natural & tahan lama sepanjang acara.", fotoUrl: "https://placehold.co/800x600/EFE1D8/7F5050?text=Foto+Testimoni+4:3" }
+        { id: "DEF-2", kategori: "Pencapaian", judul: "Pencapaian Terbaik", deskripsi: "Dokumentasi penghargaan dan pencapaian SENJARA MAKEUP.", fotoUrl: "https://placehold.co/800x560/F3ECE5/7F5050?text=Foto+Pencapaian" },
+        { id: "DEF-3", kategori: "Testimoni", judul: "Makeup Wisuda Flawless", deskripsi: "Tampilan natural & tahan lama sepanjang acara.", fotoUrl: "https://placehold.co/800x600/EFE1D8/7F5050?text=Foto+Testimoni+4:3" }
       ],
       feedback: [
         { row: 5, tanggal: "2026-12-19 10:00", nama: "Dina", rating: 5, komentar: "Makeup wisudanya flawless banget dan tahan seharian!", balasan: "Terima kasih banyak kak Dina!" },
@@ -757,6 +773,7 @@
 
     function renderGalleries() {
       const certs = appData.gallery.filter(g => g.kategori === "Sertifikasi");
+      const achieves = appData.gallery.filter(g => g.kategori === "Pencapaian");
       const testis = appData.gallery.filter(g => g.kategori === "Testimoni");
 
       document.getElementById("certGalleryGrid").innerHTML = certs.map(g => `
@@ -764,6 +781,12 @@
           <img src="${g.fotoUrl}" alt="${escapeHtml(g.judul)}" />
           <div class="gallery-caption"><h4>${escapeHtml(g.judul)}</h4><p>${escapeHtml(g.deskripsi)}</p></div>
         </div>`).join("") || `<p class="meta">Belum ada foto sertifikasi.</p>`;
+
+      document.getElementById("achieveGalleryGrid").innerHTML = achieves.map(g => `
+        <div class="cert-card">
+          <img src="${g.fotoUrl}" alt="${escapeHtml(g.judul)}" />
+          <div class="gallery-caption"><h4>${escapeHtml(g.judul)}</h4><p>${escapeHtml(g.deskripsi)}</p></div>
+        </div>`).join("") || `<p class="meta">Belum ada foto pencapaian.</p>`;
 
       document.getElementById("testiGalleryGrid").innerHTML = testis.map(g => `
         <div class="testi-photo-card">
