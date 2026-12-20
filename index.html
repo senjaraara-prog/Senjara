@@ -435,7 +435,7 @@
       </div>
     </section>
 
-    <!-- ======================== 3. JANGKAUAN LAYANAN (BARU) ======================== -->
+    <!-- ======================== 3. JANGKAUAN LAYANAN ======================== -->
     <section id="view-jangkauan" class="view">
       <div class="section">
         <div class="section-head">
@@ -446,7 +446,6 @@
           <span class="badge" id="radiusBadgeText">Radius Maks: 15 km</span>
         </div>
 
-        <!-- Pertanyaan & Tombol Cek Jarak DI ATAS Maps -->
         <div class="coverage-cta-box">
           <div class="coverage-question">Apakah saya masuk ke dalam jangkauan Senjara MUA?</div>
           <p class="meta" style="margin-bottom:14px;">Izinkan akses lokasi pada perangkat Anda untuk mengecek jarak secara instan dan aman.</p>
@@ -455,7 +454,6 @@
           </button>
         </div>
 
-        <!-- Hasil Cek Jarak -->
         <div class="coverage-result" id="coverageResultBox">
           <div class="result-icon" id="coverageResultIcon"></div>
           <div>
@@ -464,16 +462,12 @@
           </div>
         </div>
 
-        <!-- Peta Kartun Bergaya Google Maps (Titik Owner Tersembunyi) -->
         <div class="coverage-map-frame">
           <svg class="coverage-map-svg" viewBox="0 0 680 390" xmlns="http://www.w3.org/2000/svg">
-            <!-- Dasar daratan & taman bergaya kartun Google Maps -->
             <rect width="680" height="390" fill="#F2EFE9"/>
             <path d="M0 40 Q120 10 210 65 T420 45 L680 0 L680 120 L540 160 Q360 120 220 175 L0 140 Z" fill="#DCEBD3" opacity="0.65"/>
             <path d="M480 260 Q580 230 680 270 L680 390 L440 390 Z" fill="#DCEBD3" opacity="0.55"/>
-            <!-- Sungai kartun -->
             <path d="M520 0 Q495 95 545 190 T510 390" fill="none" stroke="#B7DBF5" stroke-width="14" stroke-linecap="round"/>
-            <!-- Jalan kecil -->
             <g stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round">
               <path d="M0 190 L680 170"/>
               <path d="M120 0 L180 390"/>
@@ -481,16 +475,13 @@
               <path d="M440 0 L420 390"/>
               <path d="M0 295 L680 260"/>
             </g>
-            <!-- Jalan Tol / Utama (kuning ala Google Maps) -->
             <path d="M0 225 Q190 210 360 195 T680 145" fill="none" stroke="#F8D280" stroke-width="11" stroke-linecap="round"/>
             <path d="M0 225 Q190 210 360 195 T680 145" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="6 8"/>
             <path d="M260 0 Q290 120 330 220 T410 390" fill="none" stroke="#FBE2A4" stroke-width="7" stroke-linecap="round"/>
 
-            <!-- AREA RADIUS LAYANAN (Terlihat oleh customer, TANPA titik pusat owner) -->
             <circle cx="315" cy="195" r="138" fill="rgba(158, 107, 107, 0.18)" stroke="#9E6B6B" stroke-width="2.5" stroke-dasharray="8 6"/>
             <circle cx="315" cy="195" r="92" fill="rgba(194, 154, 99, 0.08)" stroke="none"/>
 
-            <!-- Label Area (Tanpa Pin Rumah Owner) -->
             <g font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#5B4D48" text-anchor="middle">
               <rect x="65" y="158" width="90" height="22" rx="11" fill="#FFFFFF" opacity="0.92"/>
               <text x="110" y="173">Balaraja</text>
@@ -508,11 +499,9 @@
               <text x="504" y="191">Tangsel</text>
             </g>
 
-            <!-- Teks Privasi di tengah peta (bukan pin koordinat) -->
             <rect x="228" y="182" width="174" height="26" rx="13" fill="#7F5050" opacity="0.9"/>
             <text x="315" y="199" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Area Layanan Senjara MUA</text>
 
-            <!-- Marker Simulasi Customer (muncul setelah cek jarak) -->
             <g id="customerMapPin" style="display:none; transition: all 0.4s ease;">
               <circle cx="0" cy="0" r="14" fill="#FFFFFF" stroke="#2E7D5B" stroke-width="3" id="customerPinRing"/>
               <text x="0" y="5" font-size="15" text-anchor="middle" id="customerPinEmoji">😊</text>
@@ -526,7 +515,6 @@
         </div>
       </div>
 
-      <!-- Daftar Daerah dalam Jangkauan -->
       <div class="section card" style="text-align:center;">
         <span class="badge">Daftar Wilayah</span>
         <h2 class="serif" style="font-size:2rem; color:var(--rose-dark); margin-bottom:6px;">Daerah dalam Jangkauan Layanan</h2>
@@ -617,7 +605,7 @@
           </div>
         </div>
 
-        <!-- KELOLA JANGKAUAN LAYANAN (BARU) -->
+        <!-- KELOLA JANGKAUAN LAYANAN -->
         <div class="card" style="margin-bottom:24px; border-color:var(--gold);">
           <h3 class="serif" style="font-size:1.7rem; color:var(--rose-dark); margin-bottom:6px;">Kelola Jangkauan Layanan (Titik Owner Aman)</h3>
           <p class="meta" style="margin-bottom:14px;">Titik koordinat ini hanya disimpan di server Google Sheets dan tidak pernah dikirim ke browser pelanggan.</p>
@@ -697,7 +685,7 @@
             </div>
             <div class="form-group"><label>Keterangan Foto</label><textarea id="fotoDeskripsi"></textarea></div>
             <div class="grid-2">
-              <div class="form-group"><label>Upload Foto dari HP / Laptop (Otomatis Kompres)</label><input type="file" id="fotoFile" accept="image/*" onchange="handleFileSelect(event)" /></div>
+              <div class="form-group"><label>Upload Foto dari HP / Laptop (Otomatis Simpan ke Drive)</label><input type="file" id="fotoFile" accept="image/*" onchange="handleFileSelect(event)" /></div>
               <div class="form-group"><label>Atau Tempel Link Foto (URL)</label><input type="url" id="fotoUrl" placeholder="https://..." oninput="previewFromUrl()" /></div>
             </div>
             <img id="imgPreview" class="preview-img" alt="Preview Foto" />
@@ -733,7 +721,7 @@
     const DEFAULT_SCRIPT_URL = ""; // <-- TEMPEL URL WEB APP (/exec) ANDA DI SINI
     let SCRIPT_URL = localStorage.getItem("senjara_script_url") || DEFAULT_SCRIPT_URL;
     let currentImageData = "";
-    let activeOwnerPin = ""; // Hanya disimpan di memori saat owner login
+    let activeOwnerPin = "";
 
     const BRAND_STYLES = {
       "esqa": { cls: "wm-esqa", label: "ESQA" },
@@ -812,7 +800,7 @@
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.textContent = msg; t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 3200);
+      setTimeout(() => t.classList.remove("show"), 3500);
     }
 
     async function fetchFromSheets() {
@@ -830,7 +818,10 @@
           };
           renderAll();
         }
-      } catch (err) { renderAll(); }
+      } catch (err) {
+        showToast("Gagal memuat data dari Google Sheets.");
+        renderAll();
+      }
     }
 
     function calculateSummary(items) {
@@ -864,7 +855,6 @@
       ).join("");
     }
 
-    // === CEK JARAK AMAN KE SERVER ===
     function checkCustomerDistance() {
       const btn = document.getElementById("btnCheckDistance");
       if (!navigator.geolocation) {
@@ -891,7 +881,6 @@
               showToast(json.message || "Gagal mengecek jarak.");
             }
           } else {
-            // Mode Lokal (Pratinjau saja)
             const radiusKm = Number(appData.settings["Service Radius Km"] || 15);
             const dist = calcLocalHaversine(-6.2650, 106.5150, lat, lng);
             showCoverageResult(dist <= radiusKm, Number(dist.toFixed(1)), radiusKm);
@@ -1160,8 +1149,12 @@
       appData.settings = { ...appData.settings, ...updates };
       renderSettings();
       if (SCRIPT_URL) {
-        await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "updateSettingsBatch", updates }) });
-        showToast("Semua pengaturan tersimpan ke Google Sheets!");
+        try {
+          const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "updateSettingsBatch", updates }) });
+          const json = await res.json();
+          if (json.status === "success") showToast("Semua pengaturan tersimpan ke Google Sheets!");
+          else showToast("Gagal: " + (json.message || "Terjadi kesalahan."));
+        } catch (err) { showToast("Gagal terhubung ke server."); }
       } else showToast("Pengaturan diperbarui (mode lokal).");
       btn.disabled = false; btn.textContent = "Simpan Semua Pengaturan";
     });
@@ -1181,9 +1174,12 @@
       const btn = document.getElementById("savePriceBtn");
       btn.disabled = true; btn.textContent = "Menyimpan...";
       if (SCRIPT_URL) {
-        const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
-        const json = await res.json();
-        if (json.status === "success") { appData.pricelist = json.pricelist || []; renderPricelist(); resetPriceForm(); showToast("Pricelist diperbarui!"); }
+        try {
+          const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
+          const json = await res.json();
+          if (json.status === "success") { appData.pricelist = json.pricelist || []; renderPricelist(); resetPriceForm(); showToast("Pricelist diperbarui!"); }
+          else showToast("Gagal: " + (json.message || "Terjadi kesalahan."));
+        } catch (err) { showToast("Gagal terhubung ke server."); }
       } else {
         if (row) { const i = appData.pricelist.findIndex(x => x.row == row); if (i > -1) appData.pricelist[i] = { ...payload, row: Number(row) }; }
         else appData.pricelist.push({ ...payload, row: appData.pricelist.length + 2 });
@@ -1209,9 +1205,12 @@
     async function deletePrice(row, idx) {
       if (!confirm("Hapus layanan ini?")) return;
       if (SCRIPT_URL) {
-        const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "deletePricelist", row }) });
-        const json = await res.json();
-        if (json.status === "success") { appData.pricelist = json.pricelist || []; renderPricelist(); showToast("Layanan dihapus."); }
+        try {
+          const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "deletePricelist", row }) });
+          const json = await res.json();
+          if (json.status === "success") { appData.pricelist = json.pricelist || []; renderPricelist(); showToast("Layanan dihapus."); }
+          else showToast("Gagal: " + (json.message || "Terjadi kesalahan."));
+        } catch (err) { showToast("Gagal terhubung ke server."); }
       } else { appData.pricelist.splice(idx, 1); renderPricelist(); showToast("Layanan dihapus."); }
     }
 
@@ -1231,10 +1230,11 @@
         const img = new Image();
         img.onload = () => {
           const canvas = document.createElement("canvas");
-          const scale = Math.min(1, 900 / img.width);
-          canvas.width = img.width * scale; canvas.height = img.height * scale;
+          const scale = Math.min(1, 1000 / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
           canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          currentImageData = canvas.toDataURL("image/jpeg", 0.72);
+          currentImageData = canvas.toDataURL("image/jpeg", 0.75);
           document.getElementById("imgPreview").src = currentImageData;
           document.getElementById("imgPreview").style.display = "block";
           document.getElementById("fotoUrl").value = "";
@@ -1246,7 +1246,11 @@
 
     function previewFromUrl() {
       const url = document.getElementById("fotoUrl").value.trim();
-      if (url) { currentImageData = url; document.getElementById("imgPreview").src = url; document.getElementById("imgPreview").style.display = "block"; }
+      if (url) {
+        currentImageData = url;
+        document.getElementById("imgPreview").src = url;
+        document.getElementById("imgPreview").style.display = "block";
+      }
     }
 
     document.getElementById("photoForm").addEventListener("submit", async (e) => {
@@ -1257,16 +1261,37 @@
       const deskripsi = document.getElementById("fotoDeskripsi").value.trim();
       const fotoUrl = currentImageData || document.getElementById("fotoUrl").value.trim();
       if (!fotoUrl) { showToast("Pilih file foto atau isi link URL."); return; }
+
       const btn = document.getElementById("savePhotoBtn");
       btn.disabled = true; btn.textContent = "Menyimpan...";
       if (SCRIPT_URL) {
-        const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: id ? "editPhoto" : "addPhoto", id, kategori, judul, deskripsi, fotoUrl }) });
-        const json = await res.json();
-        if (json.status === "success") { appData.gallery = json.gallery || []; renderGalleries(); resetPhotoForm(); showToast("Foto berhasil disimpan!"); }
+        try {
+          const res = await fetch(SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify({ action: id ? "editPhoto" : "addPhoto", id, kategori, judul, deskripsi, fotoUrl })
+          });
+          const json = await res.json();
+          if (json.status === "success") {
+            appData.gallery = json.gallery || [];
+            renderGalleries();
+            resetPhotoForm();
+            showToast("Foto berhasil disimpan!");
+          } else {
+            showToast("Gagal menyimpan foto: " + (json.message || "Cek tab Executions di Apps Script."));
+          }
+        } catch (err) {
+          showToast("Gagal terhubung ke server Apps Script.");
+        }
       } else {
-        if (id) { const idx = appData.gallery.findIndex(g => g.id === id); if (idx > -1) appData.gallery[idx] = { id, kategori, judul, deskripsi, fotoUrl }; }
-        else appData.gallery.unshift({ id: "IMG-" + Date.now(), kategori, judul, deskripsi, fotoUrl });
-        renderGalleries(); resetPhotoForm(); showToast("Foto diperbarui (mode lokal).");
+        if (id) {
+          const idx = appData.gallery.findIndex(g => g.id === id);
+          if (idx > -1) appData.gallery[idx] = { id, kategori, judul, deskripsi, fotoUrl };
+        } else {
+          appData.gallery.unshift({ id: "IMG-" + Date.now(), kategori, judul, deskripsi, fotoUrl });
+        }
+        renderGalleries();
+        resetPhotoForm();
+        showToast("Foto diperbarui (mode lokal).");
       }
       document.getElementById("kpiPhotos").textContent = appData.gallery.length;
       btn.disabled = false; btn.textContent = "Upload & Simpan Foto";
@@ -1292,9 +1317,12 @@
     async function deletePhoto(id) {
       if (!confirm("Yakin ingin menghapus foto ini?")) return;
       if (SCRIPT_URL) {
-        const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "deletePhoto", id }) });
-        const json = await res.json();
-        if (json.status === "success") { appData.gallery = json.gallery || []; renderGalleries(); showToast("Foto dihapus."); }
+        try {
+          const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "deletePhoto", id }) });
+          const json = await res.json();
+          if (json.status === "success") { appData.gallery = json.gallery || []; renderGalleries(); showToast("Foto dihapus."); }
+          else showToast("Gagal menghapus: " + (json.message || "Terjadi kesalahan."));
+        } catch (err) { showToast("Gagal terhubung ke server."); }
       } else { appData.gallery = appData.gallery.filter(x => x.id !== id); renderGalleries(); showToast("Foto dihapus."); }
       document.getElementById("kpiPhotos").textContent = appData.gallery.length;
     }
@@ -1328,9 +1356,12 @@
       const btn = document.getElementById("submitFbBtn");
       btn.disabled = true; btn.textContent = "Mengirim...";
       if (SCRIPT_URL) {
-        const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "addFeedback", name, rating, comment }) });
-        const json = await res.json();
-        if (json.status === "success" && json.data) { appData.feedback = json.data.items; appData.summary = json.data.summary; renderAll(); e.target.reset(); showToast("Testimoni tersimpan!"); }
+        try {
+          const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "addFeedback", name, rating, comment }) });
+          const json = await res.json();
+          if (json.status === "success" && json.data) { appData.feedback = json.data.items; appData.summary = json.data.summary; renderAll(); e.target.reset(); showToast("Testimoni tersimpan!"); }
+          else showToast("Gagal mengirim: " + (json.message || "Terjadi kesalahan."));
+        } catch (err) { showToast("Gagal terhubung ke server."); }
       } else {
         appData.feedback.unshift({ row: appData.feedback.length + 5, tanggal: new Date().toISOString().slice(0, 16).replace("T", " "), nama: name, rating, komentar: comment, balasan: "" });
         appData.summary = calculateSummary(appData.feedback); renderAll(); e.target.reset(); showToast("Testimoni ditambahkan.");
@@ -1341,8 +1372,12 @@
     async function sendReply(row, idx) {
       const reply = document.getElementById("reply-" + idx).value.trim();
       if (SCRIPT_URL) {
-        await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "replyFeedback", row, reply }) });
-        await fetchFromSheets(); showToast("Balasan tersimpan!");
+        try {
+          const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "replyFeedback", row, reply }) });
+          const json = await res.json();
+          if (json.status === "success") { await fetchFromSheets(); showToast("Balasan tersimpan!"); }
+          else showToast("Gagal menyimpan balasan.");
+        } catch (err) { showToast("Gagal terhubung ke server."); }
       } else { appData.feedback[idx].balasan = reply; renderAll(); showToast("Balasan disimpan."); }
     }
 
