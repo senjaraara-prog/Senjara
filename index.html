@@ -25,12 +25,17 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+    }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
     }
+    img, svg { max-width: 100%; }
     h1, h2, h3, .serif {
       font-family: 'Cormorant Garamond', serif;
       letter-spacing: 0.02em;
@@ -235,7 +240,7 @@
       background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); transition: 0.2s;
     }
     .social-card:hover { border-color: var(--rose); transform: translateY(-2px); }
-    .social-left { display: flex; align-items: center; gap: 14px; }
+    .social-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
     .social-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .social-icon.ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff; }
     .social-icon.wa { background: #25D366; color: #fff; }
@@ -290,7 +295,7 @@
     .form-group { margin-bottom: 14px; }
     label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; }
     input, textarea, select {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      width: 100%; min-width: 0; padding: 10px 12px; border: 1px solid var(--border);
       border-radius: 10px; font-family: inherit; font-size: 0.92rem; background: #fff;
     }
     input:focus, textarea:focus, select:focus { outline: none; border-color: var(--rose); }
@@ -318,7 +323,7 @@
       position: fixed; bottom: 20px; right: 20px; z-index: 100;
       background: var(--text); color: #fff; padding: 12px 18px;
       border-radius: 12px; font-size: 0.88rem; box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: none;
-      max-width: 380px;
+      max-width: min(380px, calc(100vw - 32px));
     }
     .toast.show { display: block; animation: fadeIn 0.2s ease; }
 
@@ -341,15 +346,63 @@
     }
     .footer-owner-btn:hover { opacity: 1; color: var(--rose-dark); text-decoration: underline; }
 
-    /* Mobile Responsive */
-    @media (max-width: 640px) {
-      .nav-inner { justify-content: center; text-align: center; }
-      .nav-tabs { justify-content: center; }
-      .hero { padding: 36px 20px; }
-      .section { padding: 20px 16px; }
-      .testi-photo-grid, .cert-grid { grid-template-columns: 1fr; }
-      .owner-save-bar { justify-content: center; text-align: center; }
+    /* Mobile Responsive (Fleksibel di HP & Layar Kecil) */
+    @media (max-width: 768px) {
+      .container { padding: 18px 14px 64px; }
+      .nav-inner { padding: 10px 14px; gap: 8px; justify-content: center; text-align: center; }
+      .brand-title { font-size: 1.3rem; }
+      .nav-tabs {
+        width: 100%;
+        justify-content: center;
+        gap: 6px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .nav-tabs::-webkit-scrollbar { display: none; }
+      .tab-btn { flex: 0 0 auto; padding: 7px 13px; font-size: 0.8rem; }
+
+      .hero { padding: 28px 16px; border-radius: 18px; margin-bottom: 24px; }
+      .hero-actions .btn { width: 100%; }
+
+      .section { padding: 18px 14px; border-radius: 16px; margin-bottom: 24px; }
+      .section-head h2 { font-size: 1.65rem; }
+
+      .grid-2,
+      .grid-3,
+      .cert-grid,
+      .testi-photo-grid,
+      .social-grid,
+      .kpi-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .cert-card, .testi-photo-card { max-width: 100%; }
+
+      .brand-logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .brand-logo-card { min-height: 56px; padding: 10px 8px; }
+
+      .area-chips { gap: 8px; }
+      .area-chip { padding: 8px 13px; font-size: 0.82rem; }
+      .coverage-result { flex-direction: column; text-align: center; padding: 14px; }
+
+      .bar-row { grid-template-columns: 56px 1fr 68px; gap: 6px; font-size: 0.78rem; }
+      .card { padding: 16px; }
+      .account-number { font-size: 1.05rem; word-break: break-word; }
+
+      .owner-save-bar { justify-content: center; text-align: center; padding: 12px 14px; }
       .owner-save-bar .btn { width: 100%; }
+
+      footer {
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: center;
+        gap: 8px;
+        padding: 18px 14px;
+      }
+      .footer-owner-btn { position: static; }
     }
   </style>
 </head>
@@ -641,7 +694,7 @@
         <div class="card" style="margin-bottom:24px;">
           <h3 class="serif" style="font-size:1.5rem; margin-bottom:10px;">Koneksi Google Sheets Web App</h3>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/XXXX/exec" style="flex:1; min-width:240px;" />
+            <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/XXXX/exec" style="flex:1; min-width:0;" />
             <button class="btn btn-primary btn-sm" onclick="saveScriptUrl()">Simpan & Sinkronkan</button>
           </div>
         </div>
@@ -1190,7 +1243,7 @@
           </div>
           <p style="margin-bottom:8px;">${escapeHtml(item.komentar)}</p>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <input type="text" id="reply-${idx}" placeholder="Tulis balasan owner..." value="${escapeAttr(item.balasan || "")}" style="flex:1; min-width:200px;" />
+            <input type="text" id="reply-${idx}" placeholder="Tulis balasan owner..." value="${escapeAttr(item.balasan || "")}" style="flex:1; min-width:0;" />
             <button class="btn btn-primary btn-sm" onclick="sendReply(${item.row}, ${idx})">Simpan</button>
             <button class="btn btn-danger btn-sm" onclick="deleteFeedback(${item.row}, ${idx})">Hapus</button>
           </div>
