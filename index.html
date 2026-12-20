@@ -320,7 +320,7 @@
     footer {
       position: relative;
       text-align: center;
-      padding: 24px 20px 64px;
+      padding: 24px 20px;
       border-top: 1px solid var(--border);
       color: var(--muted);
       font-size: 0.85rem;
@@ -343,35 +343,6 @@
       opacity: 1;
       color: var(--rose-dark);
       text-decoration: underline;
-    }
-
-    /* ================= PEMUTAR MUSIK MELAYANG ================= */
-    .music-btn {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      z-index: 99;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 15px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--rose);
-      color: var(--rose-dark);
-      font-size: 0.82rem;
-      font-weight: 600;
-      box-shadow: 0 10px 24px rgba(44, 37, 35, 0.12);
-      cursor: pointer;
-      transition: transform 0.2s, background 0.2s, color 0.2s;
-    }
-    .music-btn:hover { transform: translateY(-2px); }
-    .music-btn.playing { background: var(--rose); color: #fff; }
-    .music-icon { display: inline-block; font-size: 1rem; }
-    .music-btn.playing .music-icon { animation: spinSlow 4s linear infinite; }
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
     }
   </style>
 </head>
@@ -735,15 +706,6 @@
     <button class="footer-owner-btn" onclick="switchView('owner')">Owner</button>
     <div class="footer-copy">&copy; 2026 SENJARA MAKEUP (<span id="footerIg">@BYARAMAKEUP</span>)</div>
   </footer>
-
-  <!-- AUDIO & TOMBOL MUSIK -->
-  <audio id="bgMusic" loop preload="auto">
-    <source src="LINK_FILE_MP3_ANDA_DI_SINI.mp3" type="audio/mpeg" />
-  </audio>
-  <button id="musicToggleBtn" class="music-btn" onclick="toggleMusic()" aria-label="Putar atau jeda musik">
-    <span class="music-icon" id="musicIcon">♪</span>
-    <span id="musicLabel">Putar Musik</span>
-  </button>
 
   <div class="toast" id="toast"></div>
 
@@ -1273,54 +1235,6 @@
         await fetchFromSheets(); showToast("Balasan tersimpan!");
       } else { appData.feedback[idx].balasan = reply; renderAll(); showToast("Balasan disimpan."); }
     }
-
-    // ================= KONTROL MUSIK LATAR =================
-    const bgMusic = document.getElementById("bgMusic");
-    const musicBtn = document.getElementById("musicToggleBtn");
-    const musicLabel = document.getElementById("musicLabel");
-    let userPausedMusic = false;
-
-    bgMusic.volume = 0.4;
-
-    function updateMusicUI(isPlaying) {
-      if (isPlaying) {
-        musicBtn.classList.add("playing");
-        musicLabel.textContent = "Jeda Musik";
-      } else {
-        musicBtn.classList.remove("playing");
-        musicLabel.textContent = "Putar Musik";
-      }
-    }
-
-    function tryAutoPlay() {
-      if (userPausedMusic || !bgMusic.paused) return;
-      const playPromise = bgMusic.play();
-      if (playPromise !== undefined) {
-        playPromise
-          .then(() => updateMusicUI(true))
-          .catch(() => updateMusicUI(false));
-      }
-    }
-
-    function toggleMusic() {
-      if (bgMusic.paused) {
-        userPausedMusic = false;
-        bgMusic.play().then(() => updateMusicUI(true)).catch(() => {});
-      } else {
-        userPausedMusic = true;
-        bgMusic.pause();
-        updateMusicUI(false);
-      }
-    }
-
-    window.addEventListener("load", tryAutoPlay);
-    const startOnFirstInteract = () => {
-      if (!userPausedMusic && bgMusic.paused) tryAutoPlay();
-      document.removeEventListener("click", startOnFirstInteract);
-      document.removeEventListener("touchstart", startOnFirstInteract);
-    };
-    document.addEventListener("click", startOnFirstInteract, { once: true });
-    document.addEventListener("touchstart", startOnFirstInteract, { once: true });
 
     function copyRekening() { navigator.clipboard.writeText(document.getElementById("bankInfo").textContent); showToast("Nomor rekening disalin!"); }
     function saveScriptUrl() { SCRIPT_URL = document.getElementById("scriptUrlInput").value.trim(); localStorage.setItem("senjara_script_url", SCRIPT_URL); fetchFromSheets(); showToast("URL disimpan & disinkronkan!"); }
