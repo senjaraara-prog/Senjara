@@ -68,19 +68,14 @@
 
     /* Hero + Doodle Art */
     .hero {
-      position: relative;
-      overflow: hidden;
+      position: relative; overflow: hidden;
       background: linear-gradient(135deg, #F5ECE4 0%, #EFE1D8 100%);
       border: 1px solid var(--border);
       border-radius: 24px; padding: 52px 32px; text-align: center;
       margin-bottom: 36px; box-shadow: var(--shadow);
     }
     .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.35;
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.35;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' fill='none' stroke='%239E6B6B' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M30 25l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' stroke='%23C29A63'/%3E%3Cpath d='M120 110l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' stroke='%23C29A63'/%3E%3Cpath d='M110 30c-3-4-8-3-8 2 0 4 8 8 8 8s8-4 8-8c0-5-5-6-8-2z' opacity='0.6'/%3E%3Ccircle cx='45' cy='125' r='2' fill='%23C29A63' stroke='none'/%3E%3C/svg%3E");
       background-size: 160px 160px;
     }
@@ -107,25 +102,16 @@
     .btn-sm { padding: 7px 14px; font-size: 0.8rem; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    /* Section + Motif Doodle Art Kecantikan */
+    /* Section */
     .section {
-      position: relative;
-      margin-bottom: 42px;
-      border-radius: 20px;
-      padding: 28px 24px;
-      overflow: hidden;
-      background-color: rgba(255, 255, 255, 0.55);
+      position: relative; margin-bottom: 42px; border-radius: 20px; padding: 28px 24px;
+      overflow: hidden; background-color: rgba(255, 255, 255, 0.55);
       border: 1px solid rgba(230, 221, 212, 0.7);
     }
     .section::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.45;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' fill='none' stroke='%239E6B6B' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Sparkles --%3E%3Cpath d='M28 20l2 7 7 2-7 2-2 7-2-7-7-2 7-2z' stroke='%23C29A63'/%3E%3Cpath d='M145 128l1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5z' stroke='%23C29A63'/%3E%3C!-- Lipstick --%3E%3Cg transform='translate(115, 22) rotate(22)'%3E%3Crect x='4' y='16' width='12' height='16' rx='2'/%3E%3Cpath d='M6 16V7l8-4v13'/%3E%3Cline x1='4' y1='22' x2='16' y2='22'/%3E%3C/g%3E%3C!-- Makeup Brush --%3E%3Cg transform='translate(22, 105) rotate(-30)'%3E%3Cpath d='M4 34l10-16'/%3E%3Cpath d='M11 15l4 3 5-8-5-4-4 9z'/%3E%3Cpath d='M15 6c2-3 6-4 8-2s1 6-2 8'/%3E%3C/g%3E%3C!-- Mini Heart --%3E%3Cpath d='M86 88c-3-4-9-3-9 2 0 4 9 9 9 9s9-5 9-9c0-5-6-6-9-2z' opacity='0.75'/%3E%3C!-- Dots & Swirls --%3E%3Ccircle cx='65' cy='40' r='1.5' fill='%23C29A63' stroke='none'/%3E%3Ccircle cx='160' cy='76' r='1.5' fill='%239E6B6B' stroke='none'/%3E%3Ccircle cx='98' cy='152' r='1.5' fill='%23C29A63' stroke='none'/%3E%3Cpath d='M46 72c4-3 8 3 12 0' opacity='0.5'/%3E%3C/svg%3E");
-      background-size: 180px 180px;
-      z-index: 0;
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.45;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' fill='none' stroke='%239E6B6B' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M28 20l2 7 7 2-7 2-2 7-2-7-7-2 7-2z' stroke='%23C29A63'/%3E%3Cpath d='M145 128l1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5z' stroke='%23C29A63'/%3E%3Cg transform='translate(115, 22) rotate(22)'%3E%3Crect x='4' y='16' width='12' height='16' rx='2'/%3E%3Cpath d='M6 16V7l8-4v13'/%3E%3Cline x1='4' y1='22' x2='16' y2='22'/%3E%3C/g%3E%3Cg transform='translate(22, 105) rotate(-30)'%3E%3Cpath d='M4 34l10-16'/%3E%3Cpath d='M11 15l4 3 5-8-5-4-4 9z'/%3E%3Cpath d='M15 6c2-3 6-4 8-2s1 6-2 8'/%3E%3C/g%3E%3Cpath d='M86 88c-3-4-9-3-9 2 0 4 9 9 9 9s9-5 9-9c0-5-6-6-9-2z' opacity='0.75'/%3E%3Ccircle cx='65' cy='40' r='1.5' fill='%23C29A63' stroke='none'/%3E%3Ccircle cx='160' cy='76' r='1.5' fill='%239E6B6B' stroke='none'/%3E%3Ccircle cx='98' cy='152' r='1.5' fill='%23C29A63' stroke='none'/%3E%3Cpath d='M46 72c4-3 8 3 12 0' opacity='0.5'/%3E%3C/svg%3E");
+      background-size: 180px 180px; z-index: 0;
     }
     .section > * { position: relative; z-index: 1; }
     .section-head { margin-bottom: 18px; display: flex; align-items: end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -148,85 +134,102 @@
     .price-tag { font-size: 1.45rem; font-weight: 700; color: var(--rose-dark); margin: 8px 0; }
     .meta { font-size: 0.86rem; color: var(--muted); margin-bottom: 8px; }
 
-    /* Gallery - Sertifikasi & Pencapaian (Ukuran Asli, Tidak Terpotong) */
-    .cert-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; align-items: start;
+    /* === STYLE KHUSUS JANGKAUAN LAYANAN (MAPS KARTUN) === */
+    .coverage-cta-box {
+      text-align: center; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px; margin-bottom: 20px; box-shadow: var(--shadow);
     }
-    .cert-card {
+    .coverage-question {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; font-weight: 700;
+      color: var(--rose-dark); margin-bottom: 6px;
+    }
+    .coverage-map-frame {
+      position: relative; width: 100%; max-width: 720px; margin: 0 auto 20px;
+      border-radius: 20px; overflow: hidden; border: 2px solid var(--border);
+      box-shadow: var(--shadow); background: #EFECE6;
+    }
+    .coverage-map-svg { width: 100%; height: auto; display: block; }
+    .coverage-result {
+      max-width: 720px; margin: 0 auto 20px; padding: 16px 20px;
+      border-radius: 16px; display: none; align-items: center; gap: 14px;
+      animation: fadeIn 0.25s ease;
+    }
+    .coverage-result.show { display: flex; }
+    .coverage-result.in-range {
+      background: #EDF7F2; border: 1px solid #9AD1B8; color: #1E593F;
+    }
+    .coverage-result.out-range {
+      background: #FCEEEE; border: 1px solid #E5B0B0; color: #8A2C2C;
+    }
+    .result-icon {
+      width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+      background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .area-chips {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 12px;
+    }
+    .area-chip {
+      display: inline-flex; align-items: center; gap: 8px;
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+      padding: 10px 18px; border-radius: 999px; font-weight: 600; font-size: 0.9rem;
+      color: var(--text); box-shadow: 0 4px 12px rgba(44,37,35,0.04);
     }
-    .cert-card img {
-      width: 100%; height: auto; display: block; object-fit: contain;
-      background: var(--surface-soft);
+    .area-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--rose); }
+    .map-legend {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+      font-size: 0.78rem; color: var(--muted); margin-top: 8px;
+    }
+    .map-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-circle {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: rgba(158, 107, 107, 0.25); border: 2px dashed var(--rose);
+    }
+    .legend-shield {
+      width: 10px; height: 10px; border-radius: 50%; background: #C29A63;
     }
 
-    /* Gallery - Testimoni (Rasio 4:3 Indah) */
-    .testi-photo-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin-bottom: 28px;
-    }
+    /* Gallery - Sertifikasi & Pencapaian */
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; align-items: start; }
+    .cert-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+    .cert-card img { width: 100%; height: auto; display: block; object-fit: contain; background: var(--surface-soft); }
+
+    /* Gallery - Testimoni */
+    .testi-photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; margin-bottom: 28px; }
     .testi-photo-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 18px; overflow: hidden; box-shadow: var(--shadow);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
     .testi-photo-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(44,37,35,0.1); }
-    .img-wrap-4x3 {
-      width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-soft);
-    }
-    .img-wrap-4x3 img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-      transition: transform 0.35s ease;
-    }
+    .img-wrap-4x3 { width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-soft); }
+    .img-wrap-4x3 img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
     .testi-photo-card:hover .img-wrap-4x3 img { transform: scale(1.04); }
-
     .gallery-caption { padding: 14px 16px; }
     .gallery-caption h4 { font-size: 1.2rem; font-family: 'Cormorant Garamond', serif; color: var(--rose-dark); }
     .gallery-caption p { font-size: 0.82rem; color: var(--muted); }
 
-    /* Social Cards with Icons */
+    /* Social Cards */
     .social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
     .social-card {
       display: flex; align-items: center; justify-content: space-between; gap: 14px;
       padding: 18px 20px; border-radius: var(--radius);
-      background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
-      transition: 0.2s;
+      background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); transition: 0.2s;
     }
     .social-card:hover { border-color: var(--rose); transform: translateY(-2px); }
     .social-left { display: flex; align-items: center; gap: 14px; }
-    .social-icon {
-      width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
+    .social-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .social-icon.ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff; }
     .social-icon.wa { background: #25D366; color: #fff; }
 
     /* Logo Grid Produk */
-    .brand-logo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 12px;
-    }
+    .brand-logo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
     .brand-logo-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 12px;
-      min-height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      box-shadow: 0 6px 16px rgba(44, 37, 35, 0.04);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      background: #FFFFFF; border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 12px; min-height: 68px; display: flex; align-items: center;
+      justify-content: center; text-align: center; box-shadow: 0 6px 16px rgba(44, 37, 35, 0.04); transition: 0.2s;
     }
-    .brand-logo-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--rose);
-      box-shadow: 0 10px 22px rgba(44, 37, 35, 0.08);
-    }
-    .brand-logo-card img { max-height: 36px; max-width: 120px; object-fit: contain; }
-
-    /* Wordmark Styling Khas Masing-masing Brand */
+    .brand-logo-card:hover { transform: translateY(-2px); border-color: var(--rose); box-shadow: 0 10px 22px rgba(44, 37, 35, 0.08); }
     .wm-default { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.06em; color: #2C2523; }
     .wm-esqa { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.45rem; letter-spacing: 0.22em; color: #1F1A18; }
     .wm-haquhara { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.14em; color: #222; }
@@ -247,15 +250,8 @@
     .wm-grupir { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.12em; color: #3D3532; }
 
     /* Payment Box */
-    .payment-box {
-      background: linear-gradient(135deg, #FFFDFB 0%, #F5ECE4 100%);
-      border: 1px solid var(--gold);
-      border-radius: var(--radius); padding: 24px;
-    }
-    .account-number {
-      font-size: 1.35rem; font-weight: 700; letter-spacing: 0.04em;
-      color: var(--text); margin: 6px 0;
-    }
+    .payment-box { background: linear-gradient(135deg, #FFFDFB 0%, #F5ECE4 100%); border: 1px solid var(--gold); border-radius: var(--radius); padding: 24px; }
+    .account-number { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.04em; color: var(--text); margin: 6px 0; }
 
     /* Rating Summary */
     .rating-overview { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center; }
@@ -269,10 +265,7 @@
 
     /* Star Picker */
     .star-picker { display: flex; gap: 6px; margin: 6px 0 12px; }
-    .star-picker button {
-      background: none; border: none; font-size: 1.9rem; cursor: pointer;
-      color: #DDD4CC; transition: transform 0.15s, color 0.15s;
-    }
+    .star-picker button { background: none; border: none; font-size: 1.9rem; cursor: pointer; color: #DDD4CC; transition: transform 0.15s, color 0.15s; }
     .star-picker button.active { color: var(--gold); }
 
     /* Forms */
@@ -284,10 +277,7 @@
     }
     input:focus, textarea:focus, select:focus { outline: none; border-color: var(--rose); }
     textarea { resize: vertical; min-height: 82px; }
-    .preview-img {
-      width: 100%; max-height: 240px; object-fit: contain; border-radius: 12px;
-      border: 1px dashed var(--border); margin-top: 8px; display: none; background: var(--surface-soft);
-    }
+    .preview-img { width: 100%; max-height: 240px; object-fit: contain; border-radius: 12px; border: 1px dashed var(--border); margin-top: 8px; display: none; background: var(--surface-soft); }
 
     /* Review items */
     .review-list { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
@@ -295,10 +285,7 @@
     .review-top { display: flex; justify-content: space-between; align-items: start; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
     .review-name { font-weight: 700; }
     .review-date { font-size: 0.78rem; color: var(--muted); }
-    .owner-reply {
-      margin-top: 10px; padding: 10px 12px; border-left: 3px solid var(--rose);
-      background: var(--surface-soft); border-radius: 0 10px 10px 0; font-size: 0.88rem;
-    }
+    .owner-reply { margin-top: 10px; padding: 10px 12px; border-left: 3px solid var(--rose); background: var(--surface-soft); border-radius: 0 10px 10px 0; font-size: 0.88rem; }
 
     /* Owner KPI */
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 24px; }
@@ -316,34 +303,13 @@
     }
     .toast.show { display: block; animation: fadeIn 0.2s ease; }
 
-    /* Footer & Link Owner Kecil di Kiri Bawah */
-    footer {
-      position: relative;
-      text-align: center;
-      padding: 24px 20px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
+    /* Footer */
+    footer { position: relative; text-align: center; padding: 24px 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
     .footer-owner-btn {
-      position: absolute;
-      left: 20px;
-      top: 26px;
-      background: none;
-      border: none;
-      padding: 0;
-      font-family: inherit;
-      font-size: 0.72rem;
-      color: var(--muted);
-      opacity: 0.7;
-      cursor: pointer;
-      transition: opacity 0.2s, color 0.2s;
+      position: absolute; left: 20px; top: 26px; background: none; border: none; padding: 0;
+      font-family: inherit; font-size: 0.72rem; color: var(--muted); opacity: 0.7; cursor: pointer;
     }
-    .footer-owner-btn:hover {
-      opacity: 1;
-      color: var(--rose-dark);
-      text-decoration: underline;
-    }
+    .footer-owner-btn:hover { opacity: 1; color: var(--rose-dark); text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -358,6 +324,7 @@
       <nav class="nav-tabs">
         <button class="tab-btn active" onclick="switchView('home')">Home</button>
         <button class="tab-btn" onclick="switchView('pricelist')">Pricelist</button>
+        <button class="tab-btn" onclick="switchView('jangkauan')">Jangkauan</button>
         <button class="tab-btn" onclick="switchView('testimoni')">Testimoni</button>
       </nav>
     </div>
@@ -373,70 +340,51 @@
         <p id="heroDesc">Menghadirkan riasan yang anggun, flawless, dan tahan lama untuk setiap momen berharga Anda — mulai dari Reguler Makeup, Wisuda, hingga Engagement.</p>
         <div class="hero-actions">
           <button class="btn btn-primary" onclick="switchView('pricelist')">Lihat Pricelist</button>
+          <button class="btn btn-outline" onclick="switchView('jangkauan')">Cek Jangkauan</button>
           <a id="waHeroBtn" href="https://wa.me/6285702164703" target="_blank" class="btn btn-outline">Booking via WhatsApp</a>
         </div>
       </div>
 
-      <!-- PROFIL SENJARA -->
       <div class="section card">
         <div class="grid-2" style="align-items:center;">
           <div>
             <span class="badge">Profil</span>
             <h2 class="serif" style="font-size:2.1rem; color:var(--rose-dark); margin-bottom:10px;" id="aboutTitle">Tentang Senjara Makeup</h2>
-            <p class="meta" style="font-size:0.95rem; line-height:1.8;" id="aboutDesc">
-              SENJARA MAKEUP (@BYARAMAKEUP) adalah layanan Makeup Artist profesional yang mengutamakan detail, kenyamanan klien, dan penggunaan produk berkualitas pilihan agar hasil riasan tampak natural, segar, serta tahan lama sepanjang acara.
-            </p>
-            <p class="meta" style="font-size:0.95rem; line-height:1.8; margin-bottom:0;" id="aboutNote">
-              Tersedia layanan Free Hijab Do Simpel dan Free Home Service maksimal 5 km dari lokasi MUA.
-            </p>
+            <p class="meta" style="font-size:0.95rem; line-height:1.8;" id="aboutDesc"></p>
+            <p class="meta" style="font-size:0.95rem; line-height:1.8; margin-bottom:0;" id="aboutNote"></p>
           </div>
           <div style="background:var(--surface-soft); border-radius:16px; padding:24px; text-align:center;">
             <div class="serif" style="font-size:1.5rem; color:var(--rose-dark); font-weight:700;">Layanan Utama</div>
-            <p class="meta" style="margin-top:8px;" id="mainServicesText">Reguler Makeup • Wisuda • Engagement • Bridesmaid • Kondangan • Mom/Sister of Bride</p>
+            <p class="meta" style="margin-top:8px;" id="mainServicesText"></p>
           </div>
         </div>
       </div>
 
-      <!-- SERTIFIKASI (UKURAN ASLI, TIDAK TERPOTONG) -->
       <div class="section">
         <div class="section-head">
-          <div>
-            <h2>Sertifikasi</h2>
-            <p>Dokumentasi pelatihan dan sertifikasi profesional untuk menjamin kualitas layanan terbaik.</p>
-          </div>
+          <div><h2>Sertifikasi</h2><p>Dokumentasi pelatihan dan sertifikasi profesional untuk menjamin kualitas layanan terbaik.</p></div>
         </div>
         <div class="cert-grid" id="certGalleryGrid"></div>
       </div>
 
-      <!-- PENCAPAIAN (UKURAN ASLI, TIDAK TERPOTONG) -->
       <div class="section">
         <div class="section-head">
-          <div>
-            <h2>Pencapaian</h2>
-            <p>Dokumentasi penghargaan, prestasi, dan perjalanan karier SENJARA MAKEUP.</p>
-          </div>
+          <div><h2>Pencapaian</h2><p>Dokumentasi penghargaan, prestasi, dan perjalanan karier SENJARA MAKEUP.</p></div>
         </div>
         <div class="cert-grid" id="achieveGalleryGrid"></div>
       </div>
 
-      <!-- MEDIA SOSIAL & KONTAK (DENGAN LOGO) -->
       <div class="section">
         <div class="section-head">
-          <div>
-            <h2>Media Sosial & Kontak</h2>
-            <p>Ikuti portofolio terbaru kami dan hubungi admin untuk reservasi tanggal acara.</p>
-          </div>
+          <div><h2>Media Sosial & Kontak</h2><p>Ikuti portofolio terbaru kami dan hubungi admin untuk reservasi tanggal acara.</p></div>
         </div>
         <div class="social-grid">
           <a id="igSocialCard" href="https://instagram.com/BYARAMAKEUP" target="_blank" class="social-card">
             <div class="social-left">
               <div class="social-icon ig">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
               </div>
-              <div>
-                <div style="font-weight:700;">Instagram</div>
-                <div class="meta" style="margin:0;" id="igSocialText">@BYARAMAKEUP</div>
-              </div>
+              <div><div style="font-weight:700;">Instagram</div><div class="meta" style="margin:0;" id="igSocialText">@BYARAMAKEUP</div></div>
             </div>
             <span class="btn btn-outline btn-sm">Kunjungi</span>
           </a>
@@ -445,10 +393,7 @@
               <div class="social-icon wa">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564c.173.087.289.129.332.202.043.073.043.423-.101.827z"/></svg>
               </div>
-              <div>
-                <div style="font-weight:700;">WhatsApp</div>
-                <div class="meta" style="margin:0;" id="waSocialText">0857-0216-4703</div>
-              </div>
+              <div><div style="font-weight:700;">WhatsApp</div><div class="meta" style="margin:0;" id="waSocialText">0857-0216-4703</div></div>
             </div>
             <span class="btn btn-primary btn-sm">Chat Admin</span>
           </a>
@@ -459,16 +404,9 @@
     <!-- ======================== 2. PRICELIST ======================== -->
     <section id="view-pricelist" class="view">
       <div class="section">
-        <div class="section-head">
-          <div>
-            <h2>Pricelist</h2>
-            <p>Daftar harga layanan dan tambahan (Add-On) resmi SENJARA MAKEUP.</p>
-          </div>
-        </div>
-
+        <div class="section-head"><div><h2>Pricelist</h2><p>Daftar harga layanan dan tambahan (Add-On) resmi SENJARA MAKEUP.</p></div></div>
         <h3 class="serif" style="font-size:1.5rem; margin-bottom:12px;">Harga Makeup</h3>
         <div class="grid-3" id="paketGrid"></div>
-
         <h3 class="serif" style="font-size:1.5rem; margin:28px 0 12px;">Add-On (Tambahan)</h3>
         <div class="grid-3" id="addonGrid"></div>
       </div>
@@ -478,10 +416,7 @@
           <span class="badge">Pembayaran</span>
           <h2 class="serif" style="font-size:1.9rem; color:var(--rose-dark); margin-bottom:8px;">Metode Pembayaran</h2>
           <p class="meta">Pembayaran DP maupun pelunasan dapat dilakukan melalui transfer ke rekening berikut:</p>
-          <div style="margin:14px 0;">
-            <div style="font-size:0.85rem; color:var(--muted);">Bank Transfer</div>
-            <div class="account-number" id="bankInfo">SEABANK a/n Nasibah Azzahra 9010-6409-3969</div>
-          </div>
+          <div style="margin:14px 0;"><div style="font-size:0.85rem; color:var(--muted);">Bank Transfer</div><div class="account-number" id="bankInfo"></div></div>
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
             <button class="btn btn-outline btn-sm" onclick="copyRekening()">Salin No. Rekening</button>
             <a id="waBookingBtn" href="https://wa.me/6285702164703" target="_blank" class="btn btn-primary btn-sm">Konfirmasi Booking via WhatsApp</a>
@@ -490,9 +425,7 @@
       </div>
 
       <div class="section">
-        <div class="section-head">
-          <div><h2>Produk yang Digunakan</h2><p>Rangkaian brand terpercaya yang diaplikasikan pada klien.</p></div>
-        </div>
+        <div class="section-head"><div><h2>Produk yang Digunakan</h2><p>Rangkaian brand terpercaya yang diaplikasikan pada klien.</p></div></div>
         <div class="brand-logo-grid" id="productChips"></div>
       </div>
 
@@ -502,15 +435,111 @@
       </div>
     </section>
 
-    <!-- ======================== 3. TESTIMONI ======================== -->
-    <section id="view-testimoni" class="view">
-      <div class="section-head">
-        <div>
-          <h2>Testimoni & Rating Klien</h2>
-          <p>Setiap ulasan baru akan langsung memperbarui persentase rating secara real-time.</p>
+    <!-- ======================== 3. JANGKAUAN LAYANAN (BARU) ======================== -->
+    <section id="view-jangkauan" class="view">
+      <div class="section">
+        <div class="section-head">
+          <div>
+            <h2>Jangkauan Layanan</h2>
+            <p>Cek apakah lokasi acara Anda masuk ke dalam area layanan Home Service Senjara MUA.</p>
+          </div>
+          <span class="badge" id="radiusBadgeText">Radius Maks: 15 km</span>
+        </div>
+
+        <!-- Pertanyaan & Tombol Cek Jarak DI ATAS Maps -->
+        <div class="coverage-cta-box">
+          <div class="coverage-question">Apakah saya masuk ke dalam jangkauan Senjara MUA?</div>
+          <p class="meta" style="margin-bottom:14px;">Izinkan akses lokasi pada perangkat Anda untuk mengecek jarak secara instan dan aman.</p>
+          <button class="btn btn-primary" id="btnCheckDistance" onclick="checkCustomerDistance()">
+            📍 Cek Jarak Sekarang
+          </button>
+        </div>
+
+        <!-- Hasil Cek Jarak -->
+        <div class="coverage-result" id="coverageResultBox">
+          <div class="result-icon" id="coverageResultIcon"></div>
+          <div>
+            <div style="font-weight:700; font-size:1rem;" id="coverageResultTitle"></div>
+            <div style="font-size:0.86rem; opacity:0.9;" id="coverageResultDesc"></div>
+          </div>
+        </div>
+
+        <!-- Peta Kartun Bergaya Google Maps (Titik Owner Tersembunyi) -->
+        <div class="coverage-map-frame">
+          <svg class="coverage-map-svg" viewBox="0 0 680 390" xmlns="http://www.w3.org/2000/svg">
+            <!-- Dasar daratan & taman bergaya kartun Google Maps -->
+            <rect width="680" height="390" fill="#F2EFE9"/>
+            <path d="M0 40 Q120 10 210 65 T420 45 L680 0 L680 120 L540 160 Q360 120 220 175 L0 140 Z" fill="#DCEBD3" opacity="0.65"/>
+            <path d="M480 260 Q580 230 680 270 L680 390 L440 390 Z" fill="#DCEBD3" opacity="0.55"/>
+            <!-- Sungai kartun -->
+            <path d="M520 0 Q495 95 545 190 T510 390" fill="none" stroke="#B7DBF5" stroke-width="14" stroke-linecap="round"/>
+            <!-- Jalan kecil -->
+            <g stroke="#FFFFFF" stroke-width="5" fill="none" stroke-linecap="round">
+              <path d="M0 190 L680 170"/>
+              <path d="M120 0 L180 390"/>
+              <path d="M310 0 L280 390"/>
+              <path d="M440 0 L420 390"/>
+              <path d="M0 295 L680 260"/>
+            </g>
+            <!-- Jalan Tol / Utama (kuning ala Google Maps) -->
+            <path d="M0 225 Q190 210 360 195 T680 145" fill="none" stroke="#F8D280" stroke-width="11" stroke-linecap="round"/>
+            <path d="M0 225 Q190 210 360 195 T680 145" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="6 8"/>
+            <path d="M260 0 Q290 120 330 220 T410 390" fill="none" stroke="#FBE2A4" stroke-width="7" stroke-linecap="round"/>
+
+            <!-- AREA RADIUS LAYANAN (Terlihat oleh customer, TANPA titik pusat owner) -->
+            <circle cx="315" cy="195" r="138" fill="rgba(158, 107, 107, 0.18)" stroke="#9E6B6B" stroke-width="2.5" stroke-dasharray="8 6"/>
+            <circle cx="315" cy="195" r="92" fill="rgba(194, 154, 99, 0.08)" stroke="none"/>
+
+            <!-- Label Area (Tanpa Pin Rumah Owner) -->
+            <g font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" fill="#5B4D48" text-anchor="middle">
+              <rect x="65" y="158" width="90" height="22" rx="11" fill="#FFFFFF" opacity="0.92"/>
+              <text x="110" y="173">Balaraja</text>
+
+              <rect x="135" y="242" width="92" height="22" rx="11" fill="#FFFFFF" opacity="0.92"/>
+              <text x="181" y="257">Tigaraksa</text>
+
+              <rect x="235" y="128" width="84" height="22" rx="11" fill="#FFFFFF" opacity="0.92"/>
+              <text x="277" y="143">Citra Raya</text>
+
+              <rect x="330" y="232" width="76" height="22" rx="11" fill="#FFFFFF" opacity="0.92"/>
+              <text x="368" y="247">Cikupa</text>
+
+              <rect x="462" y="176" width="84" height="22" rx="11" fill="#FFFFFF" opacity="0.92"/>
+              <text x="504" y="191">Tangsel</text>
+            </g>
+
+            <!-- Teks Privasi di tengah peta (bukan pin koordinat) -->
+            <rect x="228" y="182" width="174" height="26" rx="13" fill="#7F5050" opacity="0.9"/>
+            <text x="315" y="199" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">Area Layanan Senjara MUA</text>
+
+            <!-- Marker Simulasi Customer (muncul setelah cek jarak) -->
+            <g id="customerMapPin" style="display:none; transition: all 0.4s ease;">
+              <circle cx="0" cy="0" r="14" fill="#FFFFFF" stroke="#2E7D5B" stroke-width="3" id="customerPinRing"/>
+              <text x="0" y="5" font-size="15" text-anchor="middle" id="customerPinEmoji">😊</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="map-legend">
+          <span><i class="legend-circle"></i> Estimasi Radius Layanan</span>
+          <span><i class="legend-shield"></i> Titik alamat owner disembunyikan demi privasi & keamanan</span>
         </div>
       </div>
 
+      <!-- Daftar Daerah dalam Jangkauan -->
+      <div class="section card" style="text-align:center;">
+        <span class="badge">Daftar Wilayah</span>
+        <h2 class="serif" style="font-size:2rem; color:var(--rose-dark); margin-bottom:6px;">Daerah dalam Jangkauan Layanan</h2>
+        <p class="meta">Melayani Home Service untuk wilayah berikut dan sekitarnya:</p>
+        <div class="area-chips" id="serviceAreasList"></div>
+      </div>
+    </section>
+
+    <!-- ======================== 4. TESTIMONI ======================== -->
+    <section id="view-testimoni" class="view">
+      <div class="section-head">
+        <div><h2>Testimoni & Rating Klien</h2><p>Setiap ulasan baru akan langsung memperbarui persentase rating secara real-time.</p></div>
+      </div>
       <div class="card" style="margin-bottom:24px;">
         <div class="rating-overview">
           <div class="avg-box">
@@ -521,26 +550,15 @@
           <div id="percentageBars"></div>
         </div>
       </div>
-
-      <!-- GALERI FOTO TESTIMONI (RASIO 4:3) -->
       <div class="section" style="margin-bottom:32px;">
-        <div class="section-head">
-          <div>
-            <h2>Galeri Hasil Makeup</h2>
-            <p>Potret asli klien SENJARA MAKEUP dalam tampilan rasio 4:3.</p>
-          </div>
-        </div>
+        <div class="section-head"><div><h2>Galeri Hasil Makeup</h2><p>Potret asli klien SENJARA MAKEUP dalam tampilan rasio 4:3.</p></div></div>
         <div class="testi-photo-grid" id="testiGalleryGrid"></div>
       </div>
-
       <div class="grid-2" style="align-items:start;">
         <div class="card">
           <h3 class="serif" style="font-size:1.6rem; color:var(--rose-dark); margin-bottom:10px;">Tulis Testimoni Anda</h3>
           <form id="feedbackForm">
-            <div class="form-group">
-              <label for="fbName">Nama Anda</label>
-              <input type="text" id="fbName" placeholder="Contoh: Rina Sari" required />
-            </div>
+            <div class="form-group"><label for="fbName">Nama Anda</label><input type="text" id="fbName" placeholder="Contoh: Rina Sari" required /></div>
             <div class="form-group">
               <label>Pilih Rating (1 - 5)</label>
               <div class="star-picker" id="starPicker">
@@ -552,14 +570,10 @@
               </div>
               <input type="hidden" id="fbRating" value="5" />
             </div>
-            <div class="form-group">
-              <label for="fbComment">Komentar / Pengalaman</label>
-              <textarea id="fbComment" placeholder="Ceritakan pengalaman makeup Anda..." required></textarea>
-            </div>
+            <div class="form-group"><label for="fbComment">Komentar / Pengalaman</label><textarea id="fbComment" placeholder="Ceritakan pengalaman makeup Anda..." required></textarea></div>
             <button type="submit" class="btn btn-primary" id="submitFbBtn">Kirim Testimoni</button>
           </form>
         </div>
-
         <div>
           <h3 class="serif" style="font-size:1.6rem; color:var(--rose-dark); margin-bottom:6px;">Ulasan Terbaru</h3>
           <div class="review-list" id="reviewList"></div>
@@ -567,7 +581,7 @@
       </div>
     </section>
 
-    <!-- ======================== 4. OWNER PANEL ======================== -->
+    <!-- ======================== 5. OWNER PANEL ======================== -->
     <section id="view-owner" class="view">
       <div id="ownerLoginBox" class="card" style="max-width:420px; margin:40px auto; text-align:center;">
         <h2 class="serif" style="font-size:2rem; color:var(--rose-dark); margin-bottom:6px;">Mode Owner</h2>
@@ -582,7 +596,7 @@
         <div class="section-head">
           <div>
             <h2>Dashboard Owner</h2>
-            <p>Edit semua kalimat, harga pricelist, foto sertifikasi, pencapaian & testimoni, serta balas ulasan klien.</p>
+            <p>Edit semua kalimat, jangkauan layanan, harga pricelist, foto, serta balas ulasan klien.</p>
           </div>
           <button class="btn btn-outline btn-sm" onclick="logoutOwner()">Keluar Owner</button>
         </div>
@@ -601,6 +615,27 @@
             <input type="url" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/XXXX/exec" style="flex:1; min-width:240px;" />
             <button class="btn btn-primary btn-sm" onclick="saveScriptUrl()">Simpan & Sinkronkan</button>
           </div>
+        </div>
+
+        <!-- KELOLA JANGKAUAN LAYANAN (BARU) -->
+        <div class="card" style="margin-bottom:24px; border-color:var(--gold);">
+          <h3 class="serif" style="font-size:1.7rem; color:var(--rose-dark); margin-bottom:6px;">Kelola Jangkauan Layanan (Titik Owner Aman)</h3>
+          <p class="meta" style="margin-bottom:14px;">Titik koordinat ini hanya disimpan di server Google Sheets dan tidak pernah dikirim ke browser pelanggan.</p>
+          <form id="coverageSettingsForm">
+            <div class="grid-3">
+              <div class="form-group"><label>Owner Latitude</label><input type="number" step="any" id="inOwnerLat" placeholder="-6.2650" required /></div>
+              <div class="form-group"><label>Owner Longitude</label><input type="number" step="any" id="inOwnerLng" placeholder="106.5150" required /></div>
+              <div class="form-group"><label>Radius Jangkauan (km)</label><input type="number" step="0.5" min="1" id="inRadiusKm" placeholder="15" required /></div>
+            </div>
+            <div class="form-group">
+              <label>Daftar Daerah Jangkauan (pisahkan dengan koma)</label>
+              <textarea id="inServiceAreas" placeholder="Tigaraksa dan sekitarnya, Citra Raya, Cikupa, Balaraja dan sekitarnya, Tangsel"></textarea>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary" id="saveCoverageBtn">Simpan Jangkauan</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="useMyCurrentLocationAsOwner()">Ambil Lokasi Saya Saat Ini</button>
+            </div>
+          </form>
         </div>
 
         <!-- EDIT KALIMAT & KONTAK -->
@@ -635,13 +670,7 @@
           <form id="pricelistForm" style="margin-bottom:20px;">
             <input type="hidden" id="editPriceRow" value="" />
             <div class="grid-2">
-              <div class="form-group">
-                <label>Kategori</label>
-                <select id="plKategori">
-                  <option value="Harga">Harga</option>
-                  <option value="Add-On">Add-On</option>
-                </select>
-              </div>
+              <div class="form-group"><label>Kategori</label><select id="plKategori"><option value="Harga">Harga</option><option value="Add-On">Add-On</option></select></div>
               <div class="form-group"><label>Nama Layanan</label><input type="text" id="plNama" required /></div>
             </div>
             <div class="grid-2">
@@ -657,20 +686,13 @@
           <div id="ownerPricelistGrid" class="grid-3"></div>
         </div>
 
-        <!-- UPLOAD / EDIT FOTO (TESTIMONI, SERTIFIKASI & PENCAPAIAN) -->
+        <!-- UPLOAD / EDIT FOTO -->
         <div class="card" style="margin-bottom:24px;">
           <h3 class="serif" style="font-size:1.7rem; color:var(--rose-dark); margin-bottom:14px;" id="photoFormTitle">Upload / Tambah Foto Baru</h3>
           <form id="photoForm">
             <input type="hidden" id="editPhotoId" value="" />
             <div class="grid-2">
-              <div class="form-group">
-                <label>Tampilkan di Halaman</label>
-                <select id="fotoKategori">
-                  <option value="Testimoni">Testimoni (Rasio 4:3)</option>
-                  <option value="Sertifikasi">Sertifikasi (Ukuran Asli)</option>
-                  <option value="Pencapaian">Pencapaian (Ukuran Asli)</option>
-                </select>
-              </div>
+              <div class="form-group"><label>Tampilkan di Halaman</label><select id="fotoKategori"><option value="Testimoni">Testimoni (Rasio 4:3)</option><option value="Sertifikasi">Sertifikasi (Ukuran Asli)</option><option value="Pencapaian">Pencapaian (Ukuran Asli)</option></select></div>
               <div class="form-group"><label>Judul Foto</label><input type="text" id="fotoJudul" required /></div>
             </div>
             <div class="form-group"><label>Keterangan Foto</label><textarea id="fotoDeskripsi"></textarea></div>
@@ -686,13 +708,11 @@
           </form>
         </div>
 
-        <!-- DAFTAR FOTO UNTUK EDIT / GANTI / HAPUS -->
         <div class="card" style="margin-bottom:24px;">
           <h3 class="serif" style="font-size:1.7rem; color:var(--rose-dark); margin-bottom:14px;">Kelola Foto (Edit, Ganti, Hapus)</h3>
           <div class="grid-3" id="ownerGalleryGrid"></div>
         </div>
 
-        <!-- BALAS TESTIMONI -->
         <div class="card">
           <h3 class="serif" style="font-size:1.7rem; color:var(--rose-dark); margin-bottom:12px;">Balas Testimoni Klien</h3>
           <div class="review-list" id="ownerReviewList"></div>
@@ -713,6 +733,7 @@
     const DEFAULT_SCRIPT_URL = ""; // <-- TEMPEL URL WEB APP (/exec) ANDA DI SINI
     let SCRIPT_URL = localStorage.getItem("senjara_script_url") || DEFAULT_SCRIPT_URL;
     let currentImageData = "";
+    let activeOwnerPin = ""; // Hanya disimpan di memori saat owner login
 
     const BRAND_STYLES = {
       "esqa": { cls: "wm-esqa", label: "ESQA" },
@@ -748,7 +769,9 @@
         "About Title": "Tentang Senjara Makeup",
         "About Desc": "SENJARA MAKEUP (@BYARAMAKEUP) adalah layanan Makeup Artist profesional yang mengutamakan detail, kenyamanan klien, dan penggunaan produk berkualitas pilihan agar hasil riasan tampak natural, segar, serta tahan lama sepanjang acara.",
         "About Note": "Tersedia layanan Free Hijab Do Simpel dan Free Home Service maksimal 5 km dari lokasi MUA.",
-        "Main Services": "Reguler Makeup • Wisuda • Engagement • Bridesmaid • Kondangan • Mom/Sister of Bride"
+        "Main Services": "Reguler Makeup • Wisuda • Engagement • Bridesmaid • Kondangan • Mom/Sister of Bride",
+        "Service Radius Km": "15",
+        "Service Areas": "Tigaraksa dan sekitarnya, Citra Raya, Cikupa, Balaraja dan sekitarnya, Tangsel"
       },
       pricelist: [
         { row: 2, kategori: "Harga", nama: "Reguler Makeup", harga: "Rp 150.000", durasi: "1 Jam - 1 Jam 15 Menit", detail: "Bridesmaid, Pendamping Wisuda, Kondangan, Party, School Event, Sister/Mom of Bride. Free Hijab Do Simpel & Home Service maks 5km." },
@@ -779,7 +802,7 @@
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       document.getElementById("view-" + name).classList.add("active");
-      const map = { home: 0, pricelist: 1, testimoni: 2 };
+      const map = { home: 0, pricelist: 1, jangkauan: 2, testimoni: 3 };
       if (map[name] !== undefined) {
         document.querySelectorAll(".tab-btn")[map[name]].classList.add("active");
       }
@@ -822,11 +845,148 @@
 
     function renderAll() {
       renderSettings();
+      renderCoverage();
       renderPricelist();
       renderGalleries();
       renderFeedback();
       renderOwnerDashboard();
     }
+
+    function renderCoverage() {
+      const s = appData.settings || {};
+      const radiusKm = s["Service Radius Km"] || "15";
+      const areasRaw = s["Service Areas"] || "Tigaraksa dan sekitarnya, Citra Raya, Cikupa, Balaraja dan sekitarnya, Tangsel";
+      const areas = areasRaw.split(/,|\n/).map(a => a.trim()).filter(Boolean);
+
+      document.getElementById("radiusBadgeText").textContent = `Radius Maks: ${radiusKm} km`;
+      document.getElementById("serviceAreasList").innerHTML = areas.map(a =>
+        `<span class="area-chip"><i class="area-dot"></i>${escapeHtml(a)}</span>`
+      ).join("");
+    }
+
+    // === CEK JARAK AMAN KE SERVER ===
+    function checkCustomerDistance() {
+      const btn = document.getElementById("btnCheckDistance");
+      if (!navigator.geolocation) {
+        showToast("Browser Anda tidak mendukung fitur lokasi.");
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "Mendeteksi lokasi...";
+
+      navigator.geolocation.getCurrentPosition(async (pos) => {
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+
+        try {
+          if (SCRIPT_URL) {
+            const res = await fetch(SCRIPT_URL, {
+              method: "POST",
+              body: JSON.stringify({ action: "checkDistance", lat, lng })
+            });
+            const json = await res.json();
+            if (json.status === "success") {
+              showCoverageResult(json.inRange, json.distanceKm, json.radiusKm);
+            } else {
+              showToast(json.message || "Gagal mengecek jarak.");
+            }
+          } else {
+            // Mode Lokal (Pratinjau saja)
+            const radiusKm = Number(appData.settings["Service Radius Km"] || 15);
+            const dist = calcLocalHaversine(-6.2650, 106.5150, lat, lng);
+            showCoverageResult(dist <= radiusKm, Number(dist.toFixed(1)), radiusKm);
+          }
+        } catch (err) {
+          showToast("Terjadi kesalahan saat mengecek jarak.");
+        }
+        btn.disabled = false;
+        btn.textContent = "📍 Cek Jarak Lagi";
+      }, () => {
+        showToast("Izin lokasi ditolak. Aktifkan GPS untuk mengecek jarak.");
+        btn.disabled = false;
+        btn.textContent = "📍 Cek Jarak Sekarang";
+      }, { enableHighAccuracy: true, timeout: 10000 });
+    }
+
+    function showCoverageResult(inRange, distanceKm, radiusKm) {
+      const box = document.getElementById("coverageResultBox");
+      const icon = document.getElementById("coverageResultIcon");
+      const title = document.getElementById("coverageResultTitle");
+      const desc = document.getElementById("coverageResultDesc");
+      const pin = document.getElementById("customerMapPin");
+      const ring = document.getElementById("customerPinRing");
+      const emoji = document.getElementById("customerPinEmoji");
+
+      box.classList.remove("in-range", "out-range");
+      box.classList.add("show");
+
+      if (inRange) {
+        box.classList.add("in-range");
+        icon.textContent = "😊";
+        title.textContent = "Yay! Lokasi Anda Masuk Jangkauan";
+        desc.textContent = `Jarak Anda sekitar ${distanceKm} km (dalam batas radius layanan ${radiusKm} km). Silakan booking via WhatsApp!`;
+        pin.setAttribute("transform", "translate(250, 225)");
+        ring.setAttribute("stroke", "#2E7D5B");
+        emoji.textContent = "😊";
+      } else {
+        box.classList.add("out-range");
+        icon.textContent = "😢";
+        title.textContent = "Maaf, Lokasi Anda Di Luar Jangkauan";
+        desc.textContent = `Jarak Anda sekitar ${distanceKm} km (melebihi radius ${radiusKm} km). Hubungi admin untuk info biaya transport khusus.`;
+        pin.setAttribute("transform", "translate(595, 85)");
+        ring.setAttribute("stroke", "#B44343");
+        emoji.textContent = "😢";
+      }
+      pin.style.display = "block";
+    }
+
+    function calcLocalHaversine(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function useMyCurrentLocationAsOwner() {
+      if (!navigator.geolocation) { showToast("Browser tidak mendukung GPS."); return; }
+      navigator.geolocation.getCurrentPosition((pos) => {
+        document.getElementById("inOwnerLat").value = pos.coords.latitude.toFixed(6);
+        document.getElementById("inOwnerLng").value = pos.coords.longitude.toFixed(6);
+        showToast("Koordinat lokasi Anda berhasil diisi!");
+      }, () => showToast("Gagal mengambil lokasi saat ini."));
+    }
+
+    document.getElementById("coverageSettingsForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const lat = document.getElementById("inOwnerLat").value.trim();
+      const lng = document.getElementById("inOwnerLng").value.trim();
+      const radiusKm = document.getElementById("inRadiusKm").value.trim();
+      const areas = document.getElementById("inServiceAreas").value.trim();
+      const btn = document.getElementById("saveCoverageBtn");
+
+      btn.disabled = true; btn.textContent = "Menyimpan...";
+      if (SCRIPT_URL) {
+        try {
+          const res = await fetch(SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify({ action: "updateCoverage", pin: activeOwnerPin, lat, lng, radiusKm, areas })
+          });
+          const json = await res.json();
+          if (json.status === "success") {
+            appData.settings = { ...appData.settings, ...(json.settings || {}) };
+            renderCoverage();
+            showToast("Pengaturan jangkauan tersimpan aman di Google Sheets!");
+          } else showToast(json.message || "Gagal menyimpan jangkauan.");
+        } catch (err) { showToast("Gagal menghubungi server."); }
+      } else {
+        appData.settings["Service Radius Km"] = radiusKm;
+        appData.settings["Service Areas"] = areas;
+        renderCoverage();
+        showToast("Jangkauan diperbarui (mode lokal).");
+      }
+      btn.disabled = false; btn.textContent = "Simpan Jangkauan";
+    });
 
     function renderSettings() {
       const s = appData.settings || {};
@@ -854,12 +1014,10 @@
 
       const products = (s["Products Used on Client"] || "").split(",").map(p => p.trim()).filter(Boolean);
       document.getElementById("productChips").innerHTML = products.map(p => {
-        const key = p.toLowerCase();
-        const brand = BRAND_STYLES[key];
-        if (brand) {
-          return `<div class="brand-logo-card"><span class="${brand.cls}">${brand.label}</span></div>`;
-        }
-        return `<div class="brand-logo-card"><span class="wm-default">${escapeHtml(p)}</span></div>`;
+        const brand = BRAND_STYLES[p.toLowerCase()];
+        return brand
+          ? `<div class="brand-logo-card"><span class="${brand.cls}">${brand.label}</span></div>`
+          : `<div class="brand-logo-card"><span class="wm-default">${escapeHtml(p)}</span></div>`;
       }).join("");
 
       const tcItems = (s["Terms and Conditions"] || "").split(/\n|;/).map(t => t.trim()).filter(Boolean);
@@ -879,7 +1037,6 @@
         </div>`;
       document.getElementById("paketGrid").innerHTML = paket.map(cardHtml).join("");
       document.getElementById("addonGrid").innerHTML = addon.map(cardHtml).join("");
-
       document.getElementById("ownerPricelistGrid").innerHTML = appData.pricelist.map((item, idx) => `
         <div class="card" style="padding:16px;">
           <span class="badge">${escapeHtml(item.kategori)}</span>
@@ -897,38 +1054,10 @@
       const certs = appData.gallery.filter(g => g.kategori === "Sertifikasi");
       const achieves = appData.gallery.filter(g => g.kategori === "Pencapaian");
       const testis = appData.gallery.filter(g => g.kategori === "Testimoni");
-
-      document.getElementById("certGalleryGrid").innerHTML = certs.map(g => `
-        <div class="cert-card">
-          <img src="${g.fotoUrl}" alt="${escapeHtml(g.judul)}" />
-          <div class="gallery-caption"><h4>${escapeHtml(g.judul)}</h4><p>${escapeHtml(g.deskripsi)}</p></div>
-        </div>`).join("") || `<p class="meta">Belum ada foto sertifikasi.</p>`;
-
-      document.getElementById("achieveGalleryGrid").innerHTML = achieves.map(g => `
-        <div class="cert-card">
-          <img src="${g.fotoUrl}" alt="${escapeHtml(g.judul)}" />
-          <div class="gallery-caption"><h4>${escapeHtml(g.judul)}</h4><p>${escapeHtml(g.deskripsi)}</p></div>
-        </div>`).join("") || `<p class="meta">Belum ada foto pencapaian.</p>`;
-
-      document.getElementById("testiGalleryGrid").innerHTML = testis.map(g => `
-        <div class="testi-photo-card">
-          <div class="img-wrap-4x3"><img src="${g.fotoUrl}" alt="${escapeHtml(g.judul)}" /></div>
-          <div class="gallery-caption"><h4>${escapeHtml(g.judul)}</h4><p>${escapeHtml(g.deskripsi)}</p></div>
-        </div>`).join("") || `<p class="meta">Belum ada foto testimoni.</p>`;
-
-      document.getElementById("ownerGalleryGrid").innerHTML = appData.gallery.map(g => `
-        <div class="testi-photo-card">
-          <div class="img-wrap-4x3"><img src="${g.fotoUrl}" alt="${escapeHtml(g.judul)}" /></div>
-          <div class="gallery-caption">
-            <span class="badge">${escapeHtml(g.kategori)}</span>
-            <h4>${escapeHtml(g.judul)}</h4>
-            <p>${escapeHtml(g.deskripsi)}</p>
-            <div style="display:flex; gap:8px; margin-top:10px;">
-              <button class="btn btn-outline btn-sm" onclick="startEditPhoto('${g.id}')">Edit / Ganti</button>
-              <button class="btn btn-danger btn-sm" onclick="deletePhoto('${g.id}')">Hapus</button>
-            </div>
-          </div>
-        </div>`).join("") || `<p class="meta">Belum ada foto.</p>`;
+      document.getElementById("certGalleryGrid").innerHTML = certs.map(g => `<div class="cert-card"><img src="${g.fotoUrl}" alt="${escapeHtml(g.judul)}" /><div class="gallery-caption"><h4>${escapeHtml(g.judul)}</h4><p>${escapeHtml(g.deskripsi)}</p></div></div>`).join("") || `<p class="meta">Belum ada foto sertifikasi.</p>`;
+      document.getElementById("achieveGalleryGrid").innerHTML = achieves.map(g => `<div class="cert-card"><img src="${g.fotoUrl}" alt="${escapeHtml(g.judul)}" /><div class="gallery-caption"><h4>${escapeHtml(g.judul)}</h4><p>${escapeHtml(g.deskripsi)}</p></div></div>`).join("") || `<p class="meta">Belum ada foto pencapaian.</p>`;
+      document.getElementById("testiGalleryGrid").innerHTML = testis.map(g => `<div class="testi-photo-card"><div class="img-wrap-4x3"><img src="${g.fotoUrl}" alt="${escapeHtml(g.judul)}" /></div><div class="gallery-caption"><h4>${escapeHtml(g.judul)}</h4><p>${escapeHtml(g.deskripsi)}</p></div></div>`).join("") || `<p class="meta">Belum ada foto testimoni.</p>`;
+      document.getElementById("ownerGalleryGrid").innerHTML = appData.gallery.map(g => `<div class="testi-photo-card"><div class="img-wrap-4x3"><img src="${g.fotoUrl}" alt="${escapeHtml(g.judul)}" /></div><div class="gallery-caption"><span class="badge">${escapeHtml(g.kategori)}</span><h4>${escapeHtml(g.judul)}</h4><p>${escapeHtml(g.deskripsi)}</p><div style="display:flex; gap:8px; margin-top:10px;"><button class="btn btn-outline btn-sm" onclick="startEditPhoto('${g.id}')">Edit / Ganti</button><button class="btn btn-danger btn-sm" onclick="deletePhoto('${g.id}')">Hapus</button></div></div></div>`).join("") || `<p class="meta">Belum ada foto.</p>`;
     }
 
     function renderFeedback() {
@@ -937,7 +1066,6 @@
       document.getElementById("totalReviewsText").textContent = sum.totalReviews || 0;
       const fullStars = Math.round(sum.averageRating || 0);
       document.getElementById("avgStars").textContent = "★".repeat(fullStars) + "☆".repeat(5 - fullStars);
-
       let barsHtml = "";
       for (let s = 5; s >= 1; s--) {
         const pct = (sum.percentages && sum.percentages[s]) || 0;
@@ -945,16 +1073,7 @@
         barsHtml += `<div class="bar-row"><span>${s} Bintang</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><span style="text-align:right; color:var(--muted);">${pct}% (${cnt})</span></div>`;
       }
       document.getElementById("percentageBars").innerHTML = barsHtml;
-
-      document.getElementById("reviewList").innerHTML = appData.feedback.map(item => `
-        <div class="review-item">
-          <div class="review-top">
-            <div><div class="review-name">${escapeHtml(item.nama)}</div><div class="stars" style="font-size:0.95rem; margin:2px 0;">${"★".repeat(item.rating)}${"☆".repeat(5 - item.rating)}</div></div>
-            <div class="review-date">${escapeHtml(item.tanggal)}</div>
-          </div>
-          <p>${escapeHtml(item.komentar)}</p>
-          ${item.balasan ? `<div class="owner-reply"><strong>Balasan Owner:</strong> ${escapeHtml(item.balasan)}</div>` : ""}
-        </div>`).join("") || `<p class="meta">Belum ada ulasan.</p>`;
+      document.getElementById("reviewList").innerHTML = appData.feedback.map(item => `<div class="review-item"><div class="review-top"><div><div class="review-name">${escapeHtml(item.nama)}</div><div class="stars" style="font-size:0.95rem; margin:2px 0;">${"★".repeat(item.rating)}${"☆".repeat(5 - item.rating)}</div></div><div class="review-date">${escapeHtml(item.tanggal)}</div></div><p>${escapeHtml(item.komentar)}</p>${item.balasan ? `<div class="owner-reply"><strong>Balasan Owner:</strong> ${escapeHtml(item.balasan)}</div>` : ""}</div>`).join("") || `<p class="meta">Belum ada ulasan.</p>`;
     }
 
     function renderOwnerDashboard() {
@@ -963,7 +1082,6 @@
       document.getElementById("kpiAvg").textContent = Number(sum.averageRating || 0).toFixed(1);
       document.getElementById("kpiFivePct").textContent = ((sum.percentages && sum.percentages[5]) || 0) + "%";
       document.getElementById("kpiPhotos").textContent = appData.gallery.length;
-
       const s = appData.settings || {};
       document.getElementById("inHeroEyebrow").value = s["Hero Eyebrow"] || "";
       document.getElementById("inHeroTitle").value = s["Hero Title"] || "";
@@ -977,54 +1095,50 @@
       document.getElementById("inBank").value = s["Bank Account"] || "";
       document.getElementById("inProducts").value = s["Products Used on Client"] || "";
       document.getElementById("inTc").value = s["Terms and Conditions"] || "";
-
-      document.getElementById("ownerReviewList").innerHTML = appData.feedback.map((item, idx) => `
-        <div class="review-item">
-          <div class="review-top"><div class="review-name">${escapeHtml(item.nama)} (${item.rating}★)</div><div class="review-date">${escapeHtml(item.tanggal)}</div></div>
-          <p style="margin-bottom:8px;">${escapeHtml(item.komentar)}</p>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <input type="text" id="reply-${idx}" placeholder="Tulis balasan owner..." value="${escapeAttr(item.balasan || "")}" style="flex:1; min-width:200px;" />
-            <button class="btn btn-primary btn-sm" onclick="sendReply(${item.row}, ${idx})">Simpan</button>
-          </div>
-        </div>`).join("") || `<p class="meta">Belum ada ulasan.</p>`;
+      document.getElementById("inRadiusKm").value = s["Service Radius Km"] || "15";
+      document.getElementById("inServiceAreas").value = s["Service Areas"] || "";
+      document.getElementById("ownerReviewList").innerHTML = appData.feedback.map((item, idx) => `<div class="review-item"><div class="review-top"><div class="review-name">${escapeHtml(item.nama)} (${item.rating}★)</div><div class="review-date">${escapeHtml(item.tanggal)}</div></div><p style="margin-bottom:8px;">${escapeHtml(item.komentar)}</p><div style="display:flex; gap:8px; flex-wrap:wrap;"><input type="text" id="reply-${idx}" placeholder="Tulis balasan owner..." value="${escapeAttr(item.balasan || "")}" style="flex:1; min-width:200px;" /><button class="btn btn-primary btn-sm" onclick="sendReply(${item.row}, ${idx})">Simpan</button></div></div>`).join("") || `<p class="meta">Belum ada ulasan.</p>`;
     }
 
-    // LOGIN OWNER (VERIFIKASI KE SPREADSHEET)
     async function loginOwner() {
       const pin = document.getElementById("ownerPinInput").value.trim();
       if (!pin) return;
       const btn = document.getElementById("loginOwnerBtn");
       btn.disabled = true; btn.textContent = "Memeriksa...";
-
       if (!SCRIPT_URL) {
         if (pin === "1234") {
+          activeOwnerPin = pin;
           document.getElementById("ownerLoginBox").style.display = "none";
           document.getElementById("ownerDashboard").style.display = "block";
         } else showToast("Kode sandi salah.");
         btn.disabled = false; btn.textContent = "Masuk Owner";
         return;
       }
-
       try {
         const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "verifyPin", pin }) });
         const json = await res.json();
         if (json.status === "success" && json.valid) {
+          activeOwnerPin = pin;
+          if (json.ownerCoverage) {
+            document.getElementById("inOwnerLat").value = json.ownerCoverage.lat;
+            document.getElementById("inOwnerLng").value = json.ownerCoverage.lng;
+            document.getElementById("inRadiusKm").value = json.ownerCoverage.radiusKm;
+            document.getElementById("inServiceAreas").value = json.ownerCoverage.areas;
+          }
           document.getElementById("ownerLoginBox").style.display = "none";
           document.getElementById("ownerDashboard").style.display = "block";
-        } else {
-          showToast("Kode sandi salah.");
-        }
+        } else showToast("Kode sandi salah.");
       } catch (err) { showToast("Gagal memverifikasi kode sandi."); }
       btn.disabled = false; btn.textContent = "Masuk Owner";
     }
 
     function logoutOwner() {
+      activeOwnerPin = "";
       document.getElementById("ownerPinInput").value = "";
       document.getElementById("ownerLoginBox").style.display = "block";
       document.getElementById("ownerDashboard").style.display = "none";
     }
 
-    // EDIT KALIMAT & PENGATURAN
     document.getElementById("editTextsForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const updates = {
@@ -1052,7 +1166,6 @@
       btn.disabled = false; btn.textContent = "Simpan Semua Pengaturan";
     });
 
-    // KELOLA PRICELIST
     document.getElementById("pricelistForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const row = document.getElementById("editPriceRow").value;
@@ -1110,7 +1223,6 @@
       document.getElementById("cancelPriceBtn").style.display = "none";
     }
 
-    // FOTO GALLERY
     function handleFileSelect(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -1145,7 +1257,6 @@
       const deskripsi = document.getElementById("fotoDeskripsi").value.trim();
       const fotoUrl = currentImageData || document.getElementById("fotoUrl").value.trim();
       if (!fotoUrl) { showToast("Pilih file foto atau isi link URL."); return; }
-
       const btn = document.getElementById("savePhotoBtn");
       btn.disabled = true; btn.textContent = "Menyimpan...";
       if (SCRIPT_URL) {
@@ -1198,7 +1309,6 @@
       document.getElementById("cancelEditPhotoBtn").style.display = "none";
     }
 
-    // FEEDBACK & RATING
     function initStarPicker() {
       const btns = document.querySelectorAll("#starPicker button");
       btns.forEach(btn => {
