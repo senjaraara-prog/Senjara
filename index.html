@@ -579,7 +579,7 @@
         </div>
       </div>
       <div class="section" style="margin-bottom:32px;">
-        <div class="section-head"><div><h2>Galeri Hasil Makeup</h2><p>Potret asli klien & testimoni SENJARA MAKEUP.</p></div></div>
+        <div class="section-head"><div><h2>Galeri Hasil Makeup</h2><p>Testimoni Klien</p></div></div>
         <div class="testi-photo-grid" id="testiGalleryGrid"></div>
       </div>
       <div class="grid-2" style="align-items:start;">
@@ -742,7 +742,7 @@
         </div>
 
         <div class="card">
-          <h3 class="serif" style="font-size:1.7rem; color:var(--rose-dark); margin-bottom:12px;">Balas Testimoni Klien</h3>
+          <h3 class="serif" style="font-size:1.7rem; color:var(--rose-dark); margin-bottom:12px;">Balas & Hapus Testimoni Klien</h3>
           <div class="review-list" id="ownerReviewList"></div>
         </div>
       </div>
@@ -1149,7 +1149,20 @@
       document.getElementById("inTc").value = s["Terms and Conditions"] || "";
       document.getElementById("inRadiusKm").value = s["Service Radius Km"] || "15";
       document.getElementById("inServiceAreas").value = s["Service Areas"] || "";
-      document.getElementById("ownerReviewList").innerHTML = appData.feedback.map((item, idx) => `<div class="review-item"><div class="review-top"><div class="review-name">${escapeHtml(item.nama)} (${item.rating}★)</div><div class="review-date">${escapeHtml(item.tanggal)}</div></div><p style="margin-bottom:8px;">${escapeHtml(item.komentar)}</p><div style="display:flex; gap:8px; flex-wrap:wrap;"><input type="text" id="reply-${idx}" placeholder="Tulis balasan owner..." value="${escapeAttr(item.balasan || "")}" style="flex:1; min-width:200px;" /><button class="btn btn-primary btn-sm" onclick="sendReply(${item.row}, ${idx})">Simpan</button></div></div>`).join("") || `<p class="meta">Belum ada ulasan.</p>`;
+      document.getElementById("ownerReviewList").innerHTML = appData.feedback.map((item, idx) => `
+        <div class="review-item">
+          <div class="review-top">
+            <div class="review-name">${escapeHtml(item.nama)} (${item.rating}★)</div>
+            <div class="review-date">${escapeHtml(item.tanggal)}</div>
+          </div>
+          <p style="margin-bottom:8px;">${escapeHtml(item.komentar)}</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="reply-${idx}" placeholder="Tulis balasan owner..." value="${escapeAttr(item.balasan || "")}" style="flex:1; min-width:200px;" />
+            <button class="btn btn-primary btn-sm" onclick="sendReply(${item.row}, ${idx})">Simpan</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteFeedback(${item.row}, ${idx})">Hapus</button>
+          </div>
+        </div>
+      `).join("") || `<p class="meta">Belum ada ulasan.</p>`;
     }
 
     async function loginOwner() {
@@ -1503,6 +1516,34 @@
           else showToast("Gagal menyimpan balasan.");
         } catch (err) { showToast("Gagal terhubung ke server."); }
       } else { appData.feedback[idx].balasan = reply; renderAll(); showToast("Balasan disimpan."); }
+    }
+
+    async function deleteFeedback(row, idx) {
+      if (!confirm("Yakin ingin menghapus komentar ini?")) return;
+      if (SCRIPT_URL) {
+        try {
+          const res = await fetch(SCRIPT_URL, {
+            method: "POST",
+            body: JSON.stringify({ action: "deleteFeedback", pin: activeOwnerPin, row })
+          });
+          const json = await res.json();
+          if (json.status === "success" && json.data) {
+            appData.feedback = json.data.items;
+            appData.summary = json.data.summary;
+            renderAll();
+            showToast("Komentar berhasil dihapus!");
+          } else {
+            showToast("Gagal menghapus: " + (json.message || "Terjadi kesalahan."));
+          }
+        } catch (err) {
+          showToast("Gagal terhubung ke server.");
+        }
+      } else {
+        appData.feedback.splice(idx, 1);
+        appData.summary = calculateSummary(appData.feedback);
+        renderAll();
+        showToast("Komentar dihapus (mode lokal).");
+      }
     }
 
     function copyRekening() { navigator.clipboard.writeText(document.getElementById("bankInfo").textContent); showToast("Nomor rekening disalin!"); }
