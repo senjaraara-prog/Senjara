@@ -189,7 +189,7 @@
       width: 10px; height: 10px; border-radius: 50%; background: #C29A63;
     }
 
-    /* Gallery - Sertifikasi & Pencapaian (Ukuran Rapi & Kecil) */
+    /* Gallery - Sertifikasi & Pencapaian */
     .cert-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 300px));
@@ -318,6 +318,7 @@
       position: fixed; bottom: 20px; right: 20px; z-index: 100;
       background: var(--text); color: #fff; padding: 12px 18px;
       border-radius: 12px; font-size: 0.88rem; box-shadow: 0 10px 25px rgba(0,0,0,0.2); display: none;
+      max-width: 380px;
     }
     .toast.show { display: block; animation: fadeIn 0.2s ease; }
 
@@ -381,7 +382,7 @@
         <div class="hero-actions">
           <button class="btn btn-primary" onclick="switchView('pricelist')">Lihat Pricelist</button>
           <button class="btn btn-outline" onclick="switchView('jangkauan')">Cek Jangkauan</button>
-          <a id="waHeroBtn" href="https://wa.me/6285702164703" target="_blank" class="btn btn-outline">Booking via WhatsApp</a>
+          <a id="waHeroBtn" href="https://wa.me/6285702164703" target="_blank" rel="noopener" class="btn btn-outline">Booking via WhatsApp</a>
         </div>
       </div>
 
@@ -419,7 +420,7 @@
           <div><h2>Media Sosial & Kontak</h2><p>Ikuti portofolio terbaru kami dan hubungi admin untuk reservasi tanggal acara.</p></div>
         </div>
         <div class="social-grid">
-          <a id="igSocialCard" href="https://instagram.com/BYARAMAKEUP" target="_blank" class="social-card">
+          <a id="igSocialCard" href="https://instagram.com/BYARAMAKEUP" target="_blank" rel="noopener" class="social-card">
             <div class="social-left">
               <div class="social-icon ig">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
@@ -428,7 +429,7 @@
             </div>
             <span class="btn btn-outline btn-sm">Kunjungi</span>
           </a>
-          <a id="waSocialCard" href="https://wa.me/6285702164703" target="_blank" class="social-card">
+          <a id="waSocialCard" href="https://wa.me/6285702164703" target="_blank" rel="noopener" class="social-card">
             <div class="social-left">
               <div class="social-icon wa">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564c.173.087.289.129.332.202.043.073.043.423-.101.827z"/></svg>
@@ -459,7 +460,7 @@
           <div style="margin:14px 0;"><div style="font-size:0.85rem; color:var(--muted);">Bank Transfer</div><div class="account-number" id="bankInfo"></div></div>
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
             <button class="btn btn-outline btn-sm" onclick="copyRekening()">Salin No. Rekening</button>
-            <a id="waBookingBtn" href="https://wa.me/6285702164703" target="_blank" class="btn btn-primary btn-sm">Konfirmasi Booking via WhatsApp</a>
+            <a id="waBookingBtn" href="https://wa.me/6285702164703" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Konfirmasi Booking via WhatsApp</a>
           </div>
         </div>
       </div>
@@ -615,7 +616,7 @@
         <h2 class="serif" style="font-size:2rem; color:var(--rose-dark); margin-bottom:6px;">Mode Owner</h2>
         <p class="meta" style="margin-bottom:18px;">Masukkan kode sandi Owner untuk masuk ke panel pengelolaan.</p>
         <div class="form-group">
-          <input type="password" id="ownerPinInput" placeholder="Masukkan Kode Sandi" style="text-align:center; letter-spacing:4px;" />
+          <input type="password" id="ownerPinInput" placeholder="Masukkan Kode Sandi" style="text-align:center; letter-spacing:4px;" onkeydown="if(event.key==='Enter') loginOwner()" />
         </div>
         <button class="btn btn-primary" style="width:100%;" id="loginOwnerBtn" onclick="loginOwner()">Masuk Owner</button>
       </div>
@@ -847,6 +848,20 @@
       return `${url}${sep}_t=${Date.now()}`;
     }
 
+    async function postToScript(payload) {
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const text = await res.text();
+      try {
+        return JSON.parse(text);
+      } catch {
+        throw new Error("Respons server bukan JSON (cek izin deployment Apps Script: Anyone).");
+      }
+    }
+
     function syncOwnerSaveBar(viewName) {
       const saveBar = document.getElementById("ownerSaveBar");
       const isOwnerLoggedIn = viewName === "owner" && Boolean(activeOwnerPin);
@@ -868,8 +883,10 @@
 
     function showToast(msg) {
       const t = document.getElementById("toast");
-      t.textContent = msg; t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 3500);
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 3800);
     }
 
     async function fetchFromSheets() {
@@ -939,11 +956,7 @@
 
         try {
           if (SCRIPT_URL) {
-            const res = await fetch(SCRIPT_URL, {
-              method: "POST",
-              body: JSON.stringify({ action: "checkDistance", lat, lng })
-            });
-            const json = await res.json();
+            const json = await postToScript({ action: "checkDistance", lat, lng });
             if (json.status === "success") {
               showCoverageResult(json.inRange, json.distanceKm, json.radiusKm);
             } else {
@@ -955,7 +968,7 @@
             showCoverageResult(dist <= radiusKm, Number(dist.toFixed(1)), radiusKm);
           }
         } catch (err) {
-          showToast("Terjadi kesalahan saat mengecek jarak.");
+          showToast("Terjadi kesalahan saat mengecek jarak: " + err.message);
         }
         btn.disabled = false;
         btn.textContent = "📍 Cek Jarak Lagi";
@@ -1026,17 +1039,13 @@
       btn.disabled = true; btn.textContent = "Menyimpan...";
       if (SCRIPT_URL) {
         try {
-          const res = await fetch(SCRIPT_URL, {
-            method: "POST",
-            body: JSON.stringify({ action: "updateCoverage", pin: activeOwnerPin, lat, lng, radiusKm, areas })
-          });
-          const json = await res.json();
+          const json = await postToScript({ action: "updateCoverage", pin: activeOwnerPin, lat, lng, radiusKm, areas });
           if (json.status === "success") {
             appData.settings = { ...appData.settings, ...(json.settings || {}) };
             renderCoverage();
             showToast("Pengaturan jangkauan tersimpan aman di Google Sheets!");
           } else showToast(json.message || "Gagal menyimpan jangkauan.");
-        } catch (err) { showToast("Gagal menghubungi server."); }
+        } catch (err) { showToast("Gagal menghubungi server: " + err.message); }
       } else {
         appData.settings["Service Radius Km"] = radiusKm;
         appData.settings["Service Areas"] = areas;
@@ -1191,7 +1200,10 @@
 
     async function loginOwner() {
       const pin = document.getElementById("ownerPinInput").value.trim();
-      if (!pin) return;
+      if (!pin) {
+        showToast("Masukkan kode sandi terlebih dahulu.");
+        return;
+      }
       const btn = document.getElementById("loginOwnerBtn");
       btn.disabled = true; btn.textContent = "Memeriksa...";
       if (!SCRIPT_URL) {
@@ -1205,8 +1217,7 @@
         return;
       }
       try {
-        const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "verifyPin", pin }) });
-        const json = await res.json();
+        const json = await postToScript({ action: "verifyPin", pin });
         if (json.status === "success" && json.valid) {
           activeOwnerPin = pin;
           if (json.ownerCoverage) {
@@ -1218,8 +1229,10 @@
           document.getElementById("ownerLoginBox").style.display = "none";
           document.getElementById("ownerDashboard").style.display = "block";
           syncOwnerSaveBar("owner");
-        } else showToast("Kode sandi salah.");
-      } catch (err) { showToast("Gagal memverifikasi kode sandi."); }
+        } else showToast(json.message || "Kode sandi salah.");
+      } catch (err) {
+        showToast("Gagal memverifikasi kode sandi: " + err.message);
+      }
       btn.disabled = false; btn.textContent = "Masuk Owner";
     }
 
@@ -1260,16 +1273,10 @@
 
       try {
         if (SCRIPT_URL) {
-          await fetch(SCRIPT_URL, {
-            method: "POST",
-            body: JSON.stringify({ action: "updateSettingsBatch", updates })
-          });
+          await postToScript({ action: "updateSettingsBatch", updates });
 
           if (lat && lng) {
-            await fetch(SCRIPT_URL, {
-              method: "POST",
-              body: JSON.stringify({ action: "updateCoverage", pin: activeOwnerPin, lat, lng, radiusKm, areas })
-            });
+            await postToScript({ action: "updateCoverage", pin: activeOwnerPin, lat, lng, radiusKm, areas });
           }
 
           await fetchFromSheets();
@@ -1282,7 +1289,7 @@
         status.textContent = "✅ Tersimpan! Tampilan viewer sudah sinkron dengan perubahan terbaru.";
       } catch (err) {
         status.textContent = "❌ Gagal menyimpan ke server. Cek koneksi internet Anda.";
-        showToast("Gagal menyimpan perubahan.");
+        showToast("Gagal menyimpan perubahan: " + err.message);
       }
 
       btn.disabled = false;
@@ -1311,11 +1318,10 @@
       renderSettings();
       if (SCRIPT_URL) {
         try {
-          const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "updateSettingsBatch", updates }) });
-          const json = await res.json();
+          const json = await postToScript({ action: "updateSettingsBatch", updates });
           if (json.status === "success") showToast("Semua pengaturan tersimpan ke Google Sheets!");
           else showToast("Gagal: " + (json.message || "Terjadi kesalahan."));
-        } catch (err) { showToast("Gagal terhubung ke server."); }
+        } catch (err) { showToast("Gagal terhubung ke server: " + err.message); }
       } else showToast("Pengaturan diperbarui (mode lokal).");
       btn.disabled = false; btn.textContent = "Simpan Semua Pengaturan";
     });
@@ -1336,11 +1342,10 @@
       btn.disabled = true; btn.textContent = "Menyimpan...";
       if (SCRIPT_URL) {
         try {
-          const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
-          const json = await res.json();
+          const json = await postToScript(payload);
           if (json.status === "success") { appData.pricelist = json.pricelist || []; renderPricelist(); resetPriceForm(); showToast("Pricelist diperbarui!"); }
           else showToast("Gagal: " + (json.message || "Terjadi kesalahan."));
-        } catch (err) { showToast("Gagal terhubung ke server."); }
+        } catch (err) { showToast("Gagal terhubung ke server: " + err.message); }
       } else {
         if (row) { const i = appData.pricelist.findIndex(x => x.row == row); if (i > -1) appData.pricelist[i] = { ...payload, row: Number(row) }; }
         else appData.pricelist.push({ ...payload, row: appData.pricelist.length + 2 });
@@ -1367,11 +1372,10 @@
       if (!confirm("Hapus layanan ini?")) return;
       if (SCRIPT_URL) {
         try {
-          const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "deletePricelist", row }) });
-          const json = await res.json();
+          const json = await postToScript({ action: "deletePricelist", row });
           if (json.status === "success") { appData.pricelist = json.pricelist || []; renderPricelist(); showToast("Layanan dihapus."); }
           else showToast("Gagal: " + (json.message || "Terjadi kesalahan."));
-        } catch (err) { showToast("Gagal terhubung ke server."); }
+        } catch (err) { showToast("Gagal terhubung ke server: " + err.message); }
       } else { appData.pricelist.splice(idx, 1); renderPricelist(); showToast("Layanan dihapus."); }
     }
 
@@ -1427,11 +1431,7 @@
       btn.disabled = true; btn.textContent = "Menyimpan...";
       if (SCRIPT_URL) {
         try {
-          const res = await fetch(SCRIPT_URL, {
-            method: "POST",
-            body: JSON.stringify({ action: id ? "editPhoto" : "addPhoto", id, kategori, judul, deskripsi, fotoUrl })
-          });
-          const json = await res.json();
+          const json = await postToScript({ action: id ? "editPhoto" : "addPhoto", id, kategori, judul, deskripsi, fotoUrl });
           if (json.status === "success") {
             appData.gallery = json.gallery || [];
             renderGalleries();
@@ -1441,7 +1441,7 @@
             showToast("Gagal menyimpan foto: " + (json.message || "Cek tab Executions di Apps Script."));
           }
         } catch (err) {
-          showToast("Gagal terhubung ke server Apps Script.");
+          showToast("Gagal terhubung ke server Apps Script: " + err.message);
         }
       } else {
         if (id) {
@@ -1479,11 +1479,10 @@
       if (!confirm("Yakin ingin menghapus foto ini?")) return;
       if (SCRIPT_URL) {
         try {
-          const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "deletePhoto", id }) });
-          const json = await res.json();
+          const json = await postToScript({ action: "deletePhoto", id });
           if (json.status === "success") { appData.gallery = json.gallery || []; renderGalleries(); showToast("Foto dihapus."); }
           else showToast("Gagal menghapus: " + (json.message || "Terjadi kesalahan."));
-        } catch (err) { showToast("Gagal terhubung ke server."); }
+        } catch (err) { showToast("Gagal terhubung ke server: " + err.message); }
       } else { appData.gallery = appData.gallery.filter(x => x.id !== id); renderGalleries(); showToast("Foto dihapus."); }
       document.getElementById("kpiPhotos").textContent = appData.gallery.length;
     }
@@ -1518,11 +1517,10 @@
       btn.disabled = true; btn.textContent = "Mengirim...";
       if (SCRIPT_URL) {
         try {
-          const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "addFeedback", name, rating, comment }) });
-          const json = await res.json();
+          const json = await postToScript({ action: "addFeedback", name, rating, comment });
           if (json.status === "success" && json.data) { appData.feedback = json.data.items; appData.summary = json.data.summary; renderAll(); e.target.reset(); showToast("Testimoni tersimpan!"); }
           else showToast("Gagal mengirim: " + (json.message || "Terjadi kesalahan."));
-        } catch (err) { showToast("Gagal terhubung ke server."); }
+        } catch (err) { showToast("Gagal terhubung ke server: " + err.message); }
       } else {
         appData.feedback.unshift({ row: appData.feedback.length + 5, tanggal: new Date().toISOString().slice(0, 16).replace("T", " "), nama: name, rating, komentar: comment, balasan: "" });
         appData.summary = calculateSummary(appData.feedback); renderAll(); e.target.reset(); showToast("Testimoni ditambahkan.");
@@ -1534,11 +1532,10 @@
       const reply = document.getElementById("reply-" + idx).value.trim();
       if (SCRIPT_URL) {
         try {
-          const res = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ action: "replyFeedback", row, reply }) });
-          const json = await res.json();
+          const json = await postToScript({ action: "replyFeedback", row, reply });
           if (json.status === "success") { await fetchFromSheets(); showToast("Balasan tersimpan!"); }
           else showToast("Gagal menyimpan balasan.");
-        } catch (err) { showToast("Gagal terhubung ke server."); }
+        } catch (err) { showToast("Gagal terhubung ke server: " + err.message); }
       } else { appData.feedback[idx].balasan = reply; renderAll(); showToast("Balasan disimpan."); }
     }
 
@@ -1546,11 +1543,7 @@
       if (!confirm("Yakin ingin menghapus komentar ini?")) return;
       if (SCRIPT_URL) {
         try {
-          const res = await fetch(SCRIPT_URL, {
-            method: "POST",
-            body: JSON.stringify({ action: "deleteFeedback", pin: activeOwnerPin, row })
-          });
-          const json = await res.json();
+          const json = await postToScript({ action: "deleteFeedback", pin: activeOwnerPin, row });
           if (json.status === "success" && json.data) {
             appData.feedback = json.data.items;
             appData.summary = json.data.summary;
@@ -1560,7 +1553,7 @@
             showToast("Gagal menghapus: " + (json.message || "Terjadi kesalahan."));
           }
         } catch (err) {
-          showToast("Gagal terhubung ke server.");
+          showToast("Gagal terhubung ke server: " + err.message);
         }
       } else {
         appData.feedback.splice(idx, 1);
