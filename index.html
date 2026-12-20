@@ -841,6 +841,13 @@
     initStarPicker();
     fetchFromSheets();
 
+    function syncOwnerSaveBar(viewName) {
+      const saveBar = document.getElementById("ownerSaveBar");
+      const isOwnerLoggedIn = viewName === "owner" && Boolean(activeOwnerPin);
+      saveBar.classList.toggle("show", isOwnerLoggedIn);
+      document.body.style.paddingBottom = isOwnerLoggedIn ? "84px" : "0";
+    }
+
     function switchView(name) {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -849,6 +856,7 @@
       if (map[name] !== undefined) {
         document.querySelectorAll(".tab-btn")[map[name]].classList.add("active");
       }
+      syncOwnerSaveBar(name);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -1154,8 +1162,7 @@
           activeOwnerPin = pin;
           document.getElementById("ownerLoginBox").style.display = "none";
           document.getElementById("ownerDashboard").style.display = "block";
-          document.getElementById("ownerSaveBar").classList.add("show");
-          document.body.style.paddingBottom = "84px";
+          syncOwnerSaveBar("owner");
         } else showToast("Kode sandi salah.");
         btn.disabled = false; btn.textContent = "Masuk Owner";
         return;
@@ -1173,8 +1180,7 @@
           }
           document.getElementById("ownerLoginBox").style.display = "none";
           document.getElementById("ownerDashboard").style.display = "block";
-          document.getElementById("ownerSaveBar").classList.add("show");
-          document.body.style.paddingBottom = "84px";
+          syncOwnerSaveBar("owner");
         } else showToast("Kode sandi salah.");
       } catch (err) { showToast("Gagal memverifikasi kode sandi."); }
       btn.disabled = false; btn.textContent = "Masuk Owner";
@@ -1185,8 +1191,7 @@
       document.getElementById("ownerPinInput").value = "";
       document.getElementById("ownerLoginBox").style.display = "block";
       document.getElementById("ownerDashboard").style.display = "none";
-      document.getElementById("ownerSaveBar").classList.remove("show");
-      document.body.style.paddingBottom = "0";
+      syncOwnerSaveBar("owner");
     }
 
     async function saveAllOwnerChanges() {
