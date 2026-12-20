@@ -773,8 +773,9 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const DEFAULT_SCRIPT_URL = ""; // <-- TEMPEL URL WEB APP (/exec) ANDA DI SINI
-    let SCRIPT_URL = localStorage.getItem("senjara_script_url") || DEFAULT_SCRIPT_URL;
+    // WAJIB: Ganti dengan URL Web App (/exec) dari Google Apps Script Anda agar semua pengunjung melihat data aktual
+    const DEFAULT_SCRIPT_URL = "";
+    let SCRIPT_URL = (localStorage.getItem("senjara_script_url") || DEFAULT_SCRIPT_URL).trim();
     let currentImageData = "";
     let activeOwnerPin = "";
 
@@ -841,6 +842,12 @@
     initStarPicker();
     fetchFromSheets();
 
+    function getFreshUrl(url) {
+      if (!url) return "";
+      const sep = url.includes("?") ? "&" : "?";
+      return `${url}${sep}_t=${Date.now()}`;
+    }
+
     function syncOwnerSaveBar(viewName) {
       const saveBar = document.getElementById("ownerSaveBar");
       const isOwnerLoggedIn = viewName === "owner" && Boolean(activeOwnerPin);
@@ -869,14 +876,14 @@
     async function fetchFromSheets() {
       if (!SCRIPT_URL) { renderAll(); return; }
       try {
-        const res = await fetch(SCRIPT_URL);
+        const res = await fetch(getFreshUrl(SCRIPT_URL), { cache: "no-store" });
         const json = await res.json();
         if (json.status === "success") {
           appData = {
             settings: { ...FALLBACK_DATA.settings, ...(json.settings || {}) },
-            pricelist: (json.pricelist && json.pricelist.length) ? json.pricelist : FALLBACK_DATA.pricelist,
-            gallery: (json.gallery && json.gallery.length) ? json.gallery : FALLBACK_DATA.gallery,
-            feedback: json.feedback || [],
+            pricelist: Array.isArray(json.pricelist) && json.pricelist.length ? json.pricelist : FALLBACK_DATA.pricelist,
+            gallery: Array.isArray(json.gallery) && json.gallery.length ? json.gallery : FALLBACK_DATA.gallery,
+            feedback: Array.isArray(json.feedback) ? json.feedback : [],
             summary: json.summary || calculateSummary(json.feedback || [])
           };
           renderAll();
